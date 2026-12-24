@@ -4,7 +4,7 @@ This folder has what you need to build the report: clean tables, tested definiti
 
 ## 1. Load the tables
 
-Import every file in `powerbi/data`. Unzip `fct_incident.csv.gz` first. To use the database instead, choose **Get data > PostgreSQL**, server `localhost`, database `standby`, and select the `marts` tables.
+Import every file in `powerbi/data`. Unzip `fct_incident.csv.gz` first. To use the database instead, choose **Get data > PostgreSQL**, server `localhost`, database `standby`, and select the `marts` tables. If you have published to [Snowflake](../snowflake), you can connect to the `ANALYTICS` schema there.
 
 Set `service_date`, `date_day` and `month_start` to Date. Mark `dim_date` as the date table on `date_day`.
 

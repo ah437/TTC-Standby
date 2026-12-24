@@ -4,7 +4,7 @@ import logging
 import subprocess
 import sys
 
-from . import backtest, export, extract, load, recommend
+from . import backtest, export, extract, load, publish, recommend
 from .config import ROOT
 
 
@@ -21,6 +21,8 @@ STEPS = {
     "backtest": backtest.run,
     "recommend": recommend.run,
     "export": export.run,
+    "publish": publish.run,              # optional: copy the finished tables to Snowflake
+    "publish-local": publish.run_local,  # the same steps against a local stand-in
 }
 PIPELINE = ["load", "transform", "backtest", "recommend", "export"]
 
@@ -28,7 +30,7 @@ PIPELINE = ["load", "transform", "backtest", "recommend", "export"]
 def main() -> None:
     parser = argparse.ArgumentParser(prog="standby", description=__doc__)
     parser.add_argument("step", choices=[*STEPS, "all"],
-                        help="'all' runs everything except extract")
+                        help="'all' runs everything except extract and publish")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s", datefmt="%H:%M:%S")
     for name in PIPELINE if args.step == "all" else [args.step]:
