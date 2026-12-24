@@ -1,0 +1,283 @@
+{
+  "assumptions": {
+    "reach 1 stop": {
+      "share": {
+        "12-month history | 2": 0.2032,
+        "12-month history | 4": 0.3361,
+        "24-month history | 2": 0.2079,
+        "24-month history | 4": 0.3413,
+        "Busiest stations | 2": 0.1611,
+        "Busiest stations | 4": 0.2787,
+        "Gradient boosting | 2": 0.2159,
+        "Gradient boosting | 4": 0.3486,
+        "Hindsight | 2": 0.33,
+        "Hindsight | 4": 0.5308,
+        "Poisson regression | 2": 0.2165,
+        "Poisson regression | 4": 0.34
+      },
+      "gaps": [
+        {
+          "policy": "24-month history",
+          "against": "Busiest stations",
+          "crews": 2,
+          "difference": 0.04682375851996105,
+          "low": 0.038323188514684574,
+          "high": 0.055731895671323965
+        },
+        {
+          "policy": "Gradient boosting",
+          "against": "24-month history",
+          "crews": 2,
+          "difference": 0.008038948393378773,
+          "low": 0.0047619125498231125,
+          "high": 0.01148572676883581
+        },
+        {
+          "policy": "24-month history",
+          "against": "Busiest stations",
+          "crews": 4,
+          "difference": 0.06261343719571567,
+          "low": 0.051321953276148705,
+          "high": 0.07435696631459325
+        },
+        {
+          "policy": "Gradient boosting",
+          "against": "24-month history",
+          "crews": 4,
+          "difference": 0.007330087633885102,
+          "low": -0.0010329413794694083,
+          "high": 0.015732979771380357
+        }
+      ]
+    },
+    "reach 3 stops": {
+      "share": {
+        "12-month history | 2": 0.4632,
+        "12-month history | 4": 0.6569,
+        "24-month history | 2": 0.4704,
+        "24-month history | 4": 0.6626,
+        "Busiest stations | 2": 0.3892,
+        "Busiest stations | 4": 0.6454,
+        "Gradient boosting | 2": 0.4734,
+        "Gradient boosting | 4": 0.6586,
+        "Hindsight | 2": 0.5477,
+        "Hindsight | 4": 0.7914,
+        "Poisson regression | 2": 0.4715,
+        "Poisson regression | 4": 0.6571
+      },
+      "gaps": [
+        {
+          "policy": "24-month history",
+          "against": "Busiest stations",
+          "crews": 2,
+          "difference": 0.08124634858812074,
+          "low": 0.0709085521440351,
+          "high": 0.09176528397895431
+        },
+        {
+          "policy": "Gradient boosting",
+          "against": "24-month history",
+          "crews": 2,
+          "difference": 0.002928919182083739,
+          "low": 0.0004872172352628986,
+          "high": 0.005352655004640811
+        },
+        {
+          "policy": "24-month history",
+          "against": "Busiest stations",
+          "crews": 4,
+          "difference": 0.017184031158714703,
+          "low": 0.007487022635878774,
+          "high": 0.02726563660691938
+        },
+        {
+          "policy": "Gradient boosting",
+          "against": "24-month history",
+          "crews": 4,
+          "difference": -0.003902629016553067,
+          "low": -0.011089547209449194,
+          "high": 0.0029856206718215476
+        }
+      ]
+    },
+    "count delays, not minutes": {
+      "share": {
+        "12-month history | 2": 0.331,
+        "12-month history | 4": 0.5026,
+        "24-month history | 2": 0.3297,
+        "24-month history | 4": 0.5071,
+        "Busiest stations | 2": 0.3011,
+        "Busiest stations | 4": 0.4883,
+        "Gradient boosting | 2": 0.3358,
+        "Gradient boosting | 4": 0.5175,
+        "Hindsight | 2": 0.4103,
+        "Hindsight | 4": 0.6328,
+        "Poisson regression | 2": 0.332,
+        "Poisson regression | 4": 0.5169
+      },
+      "gaps": [
+        {
+          "policy": "24-month history",
+          "against": "Busiest stations",
+          "crews": 2,
+          "difference": 0.02852586817859674,
+          "low": 0.020130187992902223,
+          "high": 0.036787797064316674
+        },
+        {
+          "policy": "Gradient boosting",
+          "against": "24-month history",
+          "crews": 2,
+          "difference": 0.006142215922513584,
+          "low": 0.0015674622065437697,
+          "high": 0.010570216102939017
+        },
+        {
+          "policy": "24-month history",
+          "against": "Busiest stations",
+          "crews": 4,
+          "difference": 0.018840066146940705,
+          "low": 0.009322302285849992,
+          "high": 0.028190936414643424
+        },
+        {
+          "policy": "Gradient boosting",
+          "against": "24-month history",
+          "crews": 4,
+          "difference": 0.010335459484998819,
+          "low": 0.004643704234120486,
+          "high": 0.016187032089517526
+        }
+      ]
+    },
+    "cap each delay at 30 minutes": {
+      "share": {
+        "12-month history | 2": 0.3213,
+        "12-month history | 4": 0.4878,
+        "24-month history | 2": 0.3197,
+        "24-month history | 4": 0.4965,
+        "Busiest stations | 2": 0.2839,
+        "Busiest stations | 4": 0.4714,
+        "Gradient boosting | 2": 0.3213,
+        "Gradient boosting | 4": 0.5048,
+        "Hindsight | 2": 0.4317,
+        "Hindsight | 4": 0.6687,
+        "Poisson regression | 2": 0.32,
+        "Poisson regression | 4": 0.5045
+      },
+      "gaps": [
+        {
+          "policy": "24-month history",
+          "against": "Busiest stations",
+          "crews": 2,
+          "difference": 0.03582920742422905,
+          "low": 0.026104934396395933,
+          "high": 0.045072126202954824
+        },
+        {
+          "policy": "Gradient boosting",
+          "against": "24-month history",
+          "crews": 2,
+          "difference": 0.0016048917099318724,
+          "low": -0.0039123380776716335,
+          "high": 0.007156796726422696
+        },
+        {
+          "policy": "24-month history",
+          "against": "Busiest stations",
+          "crews": 4,
+          "difference": 0.025084457426235166,
+          "low": 0.015334725748751792,
+          "high": 0.03537803778404098
+        },
+        {
+          "policy": "Gradient boosting",
+          "against": "24-month history",
+          "crews": 4,
+          "difference": 0.008345436891645736,
+          "low": 0.001708587297679357,
+          "high": 0.014977276054475734
+        }
+      ]
+    }
+  },
+  "posts_2009": {
+    "weekday AM peak": {
+      "posts_2009": [
+        "Bloor-Yonge",
+        "Spadina"
+      ],
+      "share_2009": 0.32002639392939625,
+      "best_posts": [
+        "Bloor-Yonge",
+        "Eglinton"
+      ],
+      "share_best": 0.3717419993401518
+    },
+    "weekday PM peak": {
+      "posts_2009": [
+        "Union",
+        "Eglinton"
+      ],
+      "share_2009": 0.18307110137422825,
+      "best_posts": [
+        "Eglinton",
+        "Bay"
+      ],
+      "share_best": 0.33917546305516827
+    }
+  },
+  "replanning": {
+    "replanned_monthly": 0.4982200584225901,
+    "set_each_january": 0.5029639727361246,
+    "crews": 4
+  },
+  "weather": {
+    "days": 1369,
+    "event_days": {
+      "snow_5cm": 18,
+      "very_cold": 25,
+      "heavy_rain": 50
+    },
+    "crew_delays": {
+      "snow_5cm": {
+        "ratio": 0.8907472759655373,
+        "low": 0.7480079255413526,
+        "high": 1.0607250037702458,
+        "p": 0.19415930356314015
+      },
+      "very_cold": {
+        "ratio": 0.9569957770125719,
+        "low": 0.8551161463179672,
+        "high": 1.0710134771322035,
+        "p": 0.44404365749351926
+      },
+      "heavy_rain": {
+        "ratio": 0.9982565254931605,
+        "low": 0.9121315774576612,
+        "high": 1.0925135312903171,
+        "p": 0.9697624375755373
+      }
+    },
+    "other_delays": {
+      "snow_5cm": {
+        "ratio": 1.5033436265284048,
+        "low": 1.1395740607673672,
+        "high": 1.983234032109951,
+        "p": 0.003922721680753363
+      },
+      "very_cold": {
+        "ratio": 1.250627490581908,
+        "low": 0.9601810891430034,
+        "high": 1.62893139417606,
+        "p": 0.09719325251706748
+      },
+      "heavy_rain": {
+        "ratio": 1.139211065140508,
+        "low": 1.001909142051679,
+        "high": 1.2953288840951904,
+        "p": 0.046693274311453856
+      }
+    }
+  }
+}
