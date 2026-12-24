@@ -1,0 +1,12 @@
+standby:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'localhost') }}"
+      port: "{{ env_var('PGPORT', '5432') | int }}"
+      user: "{{ env_var('PGUSER', 'standby') }}"
+      password: "{{ env_var('PGPASSWORD', 'standby') }}"
+      dbname: "{{ env_var('PGDATABASE', 'standby') }}"
+      schema: public
+      threads: 4

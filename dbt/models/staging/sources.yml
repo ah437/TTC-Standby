@@ -1,0 +1,18 @@
+version: 2
+sources:
+  - name: raw
+    description: Files loaded exactly as published. Every delay column is still text.
+    tables:
+      - name: subway_delays
+      - name: location_aliases
+        description: One row per spelling of the location field, produced by standby/stations.py.
+        columns:
+          - name: location_text
+            data_tests: [unique, not_null]
+      - name: delay_codes
+        columns:
+          - name: code
+            data_tests: [unique, not_null]
+      - name: line_stations
+      - name: shifts
+      - name: weather_hourly

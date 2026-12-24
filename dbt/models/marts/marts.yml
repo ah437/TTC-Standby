@@ -1,0 +1,53 @@
+version: 2
+models:
+  - name: dim_station
+    description: Seventy physical stations plus station_id 0 for incidents that are not at a station.
+    columns:
+      - {name: station_id, data_tests: [unique, not_null]}
+      - {name: station_name, data_tests: [unique, not_null]}
+  - name: dim_shift
+    columns:
+      - {name: shift_id, data_tests: [unique, not_null]}
+  - name: dim_date
+    columns:
+      - {name: date_day, data_tests: [unique, not_null]}
+  - name: dim_delay_code
+    columns:
+      - {name: delay_code, data_tests: [unique, not_null]}
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Security', 'Medical', 'Passenger alarm', 'Train cleanliness', 'Priority one',
+                         'Train doors and equipment', 'Signals and train control',
+                         'Track, power and structures', 'Staffing and operations',
+                         'Fire, weather and external', 'Other']
+  - name: fct_incident
+    description: One row per logged incident on Lines 1, 2 and 4.
+    columns:
+      - {name: incident_id, data_tests: [unique, not_null]}
+      - name: shift_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_shift'), field: shift_id}}
+      - name: station_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_station'), field: station_id}}
+      - name: delay_code
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_delay_code'), field: delay_code}}
+      - name: service_date
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_date'), field: date_day}}
+  - name: fct_station_shift_month
+    description: Station x shift x month, zeros included.
+    columns:
+      - {name: month_start, data_tests: [not_null]}
+  - name: mart_monthly_kpis
+    columns:
+      - {name: month_start, data_tests: [unique, not_null]}
+  - name: mart_station_scorecard
+    columns:
+      - {name: station_id, data_tests: [unique, not_null]}
