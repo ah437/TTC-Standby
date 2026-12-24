@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standby: subway crew planner</title>
+<meta name="claude:search" content="An interactive dashboard for deciding where Toronto subway response crews should wait. Tap stations on a map to place crews and see how much delay they would reach, compared with the best plan. Also shows a backtest of planning policies, delays by hour, trend, causes and a station table. Transit analytics, operations planning, coverage optimiser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#1d1a17,#f3efe9);--soft:light-dark(#5d574f,#b3aba0);--rule:light-dark(#cfcac2,#3b3631);--brick:light-dark(#c8371e,#f0674c);--quiet:light-dark(#a39c92,#7d766d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,3vw,36px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}.soft{color:var(--soft);font-size:14px}
+section{padding:clamp(32px,5vw,60px) 0}.panel{background:var(--panel);padding:clamp(16px,2.4vw,28px)}
+.num{font-variant-numeric:tabular-nums}svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--ink)}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--rule);background:var(--panel);padding:0 14px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.scroll{overflow-x:auto}#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:8px 10px;border-radius:4px;max-width:240px;z-index:9;opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:clamp(22px,3.5vw,40px) 0 18px}header p{margin-top:12px;font-size:17px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--panel)}
+.map{padding:14px;border-right:1px solid var(--rule)}#map{touch-action:manipulation;cursor:pointer;aspect-ratio:1.42}
+.side{padding:22px;display:flex;flex-direction:column;gap:16px}.side label{font-size:14px;color:var(--soft);display:grid;gap:5px}
+.pair button{padding:0 6px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:60px;line-height:1;font-weight:700;color:var(--brick);letter-spacing:-.03em}
+.race{display:grid;gap:9px;font-size:14px}.race div{display:grid;grid-template-columns:108px 1fr 42px;gap:8px;align-items:center}
+.race i{height:12px;background:var(--quiet);border-radius:0 3px 3px 0;transition:width .25s}.race .you i{background:var(--brick)}.race b{text-align:right}
+.posts{display:flex;flex-wrap:wrap;gap:6px}.posts button{min-height:44px;font-size:14px;padding:0 10px}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.map{border:0;border-bottom:1px solid var(--rule);padding:8px}.side{padding:16px}}
+</style>
+<div class="wrap"><header>
+<h1>Put crews where delays happen, not where the crowds are</h1>
+<p>More than four in ten subway delay minutes in Toronto start with a person in trouble: someone ill, a fight, someone at track level. A crew nearby can respond. Tap stations to place crews, then see how much of that delay they could reach.</p>
+</header>
+<div class="plan"><div class="map"><svg id="map" viewBox="0 0 1000 704" role="img" aria-label="Map of subway stations sized by expected delay. Use the Add a crew list to place crews by keyboard."></svg>
+<p class="soft" style="margin:4px 6px 0">Circle size shows delay minutes a crew could respond to, October 2024 to September 2026. Red circles are within reach of a crew. Downtown is enlarged.</p></div>
+<div class="side">
+<label>Shift<select id="shift"></select></label>
+<div class="pair"><label>Crews can reach<select id="reach"><option value="1">1 stop</option><option value="2" selected>2 stops</option><option value="3">3 stops</option></select></label>
+<label>Add a crew<select id="add"></select></label></div>
+<div aria-live="polite"><div class="big num" id="score"></div><div id="scoreText" class="soft"></div></div>
+<div class="race num" id="race"></div>
+<div class="posts" id="posts"></div>
+<div class="pair"><button id="best"></button><button id="clear">Clear crews</button></div>
+</div></div></div>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.bars{display:grid;gap:12px}.bars .r{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:10px;align-items:center}
+.bars i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--quiet)}.bars .hot i{background:var(--brick)}.bars .hot{font-weight:700}.bars b{text-align:right}
+@media(max-width:480px){.bars .r{grid-template-columns:116px minmax(0,1fr) 46px;font-size:14px}}</style>
+<section><div class="wrap"><div class="panel two"><div>
+<h2>Tested on 45 months the plan had never seen</h2>
+<p>Each month from January 2023, every policy chose its posts using only data that would have been published by then. The bars show how much of the delay that followed was within two stops of a crew.</p>
+<p id="verdict"></p><p class="soft">Hindsight plans with the answer already known. No real plan can reach it.</p></div>
+<div><div class="seg" id="crewSeg" role="group" aria-label="Number of crews"></div><div class="bars num" id="policy"></div></div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap two"><div class="panel"><h2>Weekday trouble builds through the afternoon</h2>
+<p class="soft">Average crew-addressable delay minutes per day, by hour, in the latest 12 months</p>
+<div class="seg" id="daySeg" role="group" aria-label="Type of day"></div><svg id="hours" height="250" role="img" aria-label="Delay minutes by hour of day"></svg></div>
+<div class="panel"><h2>Delay stepped up in 2022 and has stayed high</h2>
+<p class="soft">Delay minutes per month, 12-month average. Recording practices may also have changed in 2022.</p><svg id="trend" height="330" role="img" aria-label="Monthly delay minutes since 2018, 12-month average"></svg></div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="panel"><h2>What causes the lost minutes</h2>
+<p class="soft">Latest 12 months. Red marks causes a station crew could respond to.</p><div class="bars num" id="causes"></div></div></div></section>
+
+<style>table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{font-size:14px;font-weight:500;color:var(--soft);vertical-align:bottom}
+th button{border:0;background:none;padding:0;text-align:inherit;min-height:44px;color:inherit}th button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700;text-decoration:underline 2px var(--brick);text-underline-offset:5px}td:first-child{font-weight:500}@media(max-width:600px){table{font-size:13px}th button{font-size:13px}th,td{padding:8px 4px}}</style>
+<section style="padding-top:0"><div class="wrap"><div class="panel"><h2>Quiet stations can be trouble spots</h2>
+<p>Rosedale is one of the least-used stations in the system, yet it ranks 11th of 70 for delay a crew could respond to. That gap is why ranking by ridership falls short.</p>
+<div id="table"></div><button id="more" style="margin-top:14px"></button></div></div></section>
+
+<section style="background:var(--ink);color:var(--bg)"><div class="wrap two"><div><h2>Read this before acting on it</h2></div><div>
+<p>Reach is not minutes saved. These figures count delay that began near a crew. How much a crew would shorten it is unknown and needs a pilot.</p>
+<p>The log records where a delay was logged, not how many riders it held up. Travel time between stops is not modelled.</p>
+<p>Station usage is for a typical weekday, September 2023 to August 2024. Priority-one incidents are excluded from planning.</p>
+<p style="margin:0">An independent student project using Toronto Open Data under the Open Government Licence – Toronto. Not affiliated with or endorsed by the TTC. Weather by Open-Meteo.</p></div></div></section>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script>{
+const D=window.STANDBY,$=id=>document.getElementById(id),pct=x=>Math.round(x*100)+'%',one=x=>(x*100).toFixed(1).replace('-0.0','0.0'),fmt=n=>Math.round(n).toLocaleString('en-CA');
+const S=D.stations,ix=Object.fromEntries(S.map((s,i)=>[s.station_name,i])),id2i=Object.fromEntries(S.map((s,i)=>[s.station_id,i]));
+const tip=$('tip');function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(innerWidth-w-6,e.clientX+14))+'px';tip.style.top=(e.clientY-h-14<4?e.clientY+18:e.clientY-h-14)+'px'}
+const hideTip=()=>tip.style.opacity=0;
+// network distances
+const adj=S.map(()=>[]);for(const L of Object.values(D.lines))for(let i=1;i<L.length;i++){const a=ix[L[i-1]],b=ix[L[i]];adj[a].push(b);adj[b].push(a)}
+const dist=S.map((_,s)=>{const d=Array(S.length).fill(99);d[s]=0;const q=[s];for(const a of q)for(const b of adj[a])if(d[b]>d[a]+1){d[b]=d[a]+1;q.push(b)}return d});
+const W={};for(const w of D.weights)(W[w.shift_id]??=[])[id2i[w.station_id]]=w.minutes_per_day;
+// projection
+// Stretch the crowded centre so downtown stations can be told apart and tapped.
+const hub=S[ix['Bay']],raw=s=>[(s.longitude-hub.longitude)*.723,hub.latitude-s.latitude];
+const P=S.map(s=>{const [a,b]=raw(s),d=Math.hypot(a,b);const f=d?Math.pow(d,.62)/d:0;return[a*f,b*f]});
+const px=P.map(p=>p[0]),py=P.map(p=>p[1]),mn=a=>Math.min(...a),mxx=a=>Math.max(...a);
+const X=s=>45+(P[ix[s.station_name]][0]-mn(px))/(mxx(px)-mn(px))*910,Y=s=>40+(P[ix[s.station_name]][1]-mn(py))/(mxx(py)-mn(py))*600;
+const line={1:'#d9a400',2:'#2f8a4c',4:'#8a3a86'};
+const state={shift:3,reach:2,posts:[]};
+D.shifts.forEach(s=>$('shift').add(new Option(s.shift_name,s.shift_id,false,s.shift_id===3)));
+$('add').add(new Option('Choose…',''));[...S].sort((a,b)=>a.station_name.localeCompare(b.station_name)).forEach(s=>$('add').add(new Option(s.station_name,ix[s.station_name])));
+const cover=(posts)=>{const w=W[state.shift];let c=0,t=0;w.forEach((v,i)=>{t+=v;if(posts.some(p=>dist[p][i]<=state.reach))c+=v});return{share:c/t,mins:c,total:t}};
+const bestPlan=k=>D.plans.find(p=>p.shift_id===state.shift&&p.reach_stops===state.reach&&p.crews===k);
+const planPosts=k=>bestPlan(k).post_ids.split('|').map(i=>id2i[i]);
+function toggle(i){const at=state.posts.indexOf(i);if(at>=0)state.posts.splice(at,1);else if(state.posts.length<6)state.posts.push(i);draw()}
+function draw(){
+ const w=W[state.shift],m=Math.max(...w),svg=$('map');let h='';
+ for(const [l,L] of Object.entries(D.lines))h+=`<polyline points="${L.map(n=>X(S[ix[n]]).toFixed(1)+','+Y(S[ix[n]]).toFixed(1)).join(' ')}" fill="none" stroke="${line[l]}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>`;
+ S.forEach((s,i)=>{const near=state.posts.some(p=>dist[p][i]<=state.reach),r=5+17*Math.sqrt(w[i]/m);
+  h+=`<circle cx="${X(s)}" cy="${Y(s)}" r="${r}" fill="${near?'var(--brick)':'var(--quiet)'}" stroke="var(--panel)" stroke-width="2.5"/>`});
+ const anchors={'Vaughan Metropolitan Centre':['Vaughan',18,4,'start'],'Finch':['Finch',22,4,'start'],'Kipling':['Kipling',-8,36,'start'],'Kennedy':['Kennedy',18,-18,'end'],'Don Mills':['Don Mills',16,-14,'middle'],'Union':['Union',0,38,'middle']};
+ for(const [n,[t,dx,dy,a]] of Object.entries(anchors))if(!state.posts.includes(ix[n]))h+=`<text x="${X(S[ix[n]])+dx}" y="${Y(S[ix[n]])+dy}" text-anchor="${a}" font-size="21" style="fill:var(--soft)">${t}</text>`;
+ state.posts.forEach((p,k)=>{const s=S[p],x=X(s),y=Y(s);h+=`<circle cx="${x}" cy="${y}" r="21" fill="var(--ink)" stroke="var(--panel)" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="23" font-weight="700" style="fill:var(--panel)">${k+1}</text>`});
+ svg.innerHTML=h;
+ const k=state.posts.length,c=cover(state.posts),name=D.shifts.find(s=>s.shift_id===state.shift).shift_name.toLowerCase().replace('am peak','AM peak').replace('pm peak','PM peak');
+ $('score').textContent=k?pct(c.share):'0%';
+ $('scoreText').textContent=k?`of ${name} delay minutes a crew could respond to are within reach of ${k===1?'this crew':'these '+k+' crews'}.`:'Place a crew by tapping a station.';
+ if(k){const busy=[...S.keys()].sort((a,b)=>S[b].weekday_usage-S[a].weekday_usage).slice(0,k);
+  $('race').innerHTML=[['Your plan',c.share,'you'],['Best plan',bestPlan(k).expected_share,''],[k===1?'Busiest station':`${k} busiest`,cover(busy).share,'']].map(([n,v,cl])=>`<div class="${cl}"><span>${n}</span><i style="width:${v*100}%"></i><b>${pct(v)}</b></div>`).join('')}else $('race').innerHTML='';
+ $('posts').innerHTML=state.posts.map((p,j)=>`<button data-p="${p}" aria-label="Remove crew at ${S[p].station_name}">${j+1}. ${S[p].station_name} ×</button>`).join('');
+ $('best').textContent=`Best plan for ${k||4}`;$('add').value='';
+}
+const nearest=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('map').getScreenCTM().inverse());let b=-1,d=1e9;S.forEach((s,i)=>{const q=Math.hypot(X(s)-p.x,Y(s)-p.y);if(q<d){d=q;b=i}});return d<60?b:-1};
+$('map').addEventListener('click',e=>{const i=nearest(e);if(i>=0)toggle(i)});
+$('map').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const i=nearest(e);if(i<0)return hideTip();showTip(e,`<b>${S[i].station_name}</b><br>${W[state.shift][i].toFixed(1)} delay minutes a day<br>${fmt(S[i].weekday_usage)} weekday riders`)});
+$('map').addEventListener('pointerleave',hideTip);
+$('shift').onchange=e=>{state.shift=+e.target.value;draw()};$('reach').onchange=e=>{state.reach=+e.target.value;draw()};
+$('add').onchange=e=>{if(e.target.value!==''&&!state.posts.includes(+e.target.value))toggle(+e.target.value)};
+$('posts').onclick=e=>{const b=e.target.closest('button');if(b)toggle(+b.dataset.p)};
+$('best').onclick=()=>{state.posts=planPosts(state.posts.length||4);draw()};$('clear').onclick=()=>{state.posts=[];draw()};
+state.posts=planPosts(4);draw();
+// backtest
+function seg(el,opts,cur,on){const paint=()=>el.innerHTML=opts.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('');paint();el.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=opts.find(o=>String(o[0])===b.dataset.v)[0];paint();on(cur)};on(cur)}
+seg($('crewSeg'),[1,2,3,4,5,6].map(k=>[k,k===1?'1 crew':k+' crews']),4,k=>{
+ const r=D.backtest.filter(b=>b.crews===k),g=Object.fromEntries(r.map(b=>[b.policy,b.share]));
+ $('policy').innerHTML=['Busiest stations','12-month history','24-month history','Poisson regression','Gradient boosting','Hindsight'].map(p=>`<div class="r ${p==='24-month history'?'hot':''}"><span>${p}</span><i style="width:${g[p]*100}%"></i><b>${one(g[p])}%</b></div>`).join('');
+ const m=D.gaps.find(x=>x.policy==='Gradient boosting'&&x.against==='24-month history'&&x.crews===k),b=D.gaps.find(x=>x.policy==='24-month history'&&x.against==='Busiest stations'&&x.crews===k);
+ const say=(x,a,c)=>`${a} ${x.difference>=0?'gains':'loses'} ${one(Math.abs(x.difference))} points on ${c} (95% interval ${one(x.low)} to ${one(x.high)})`;
+ $('verdict').textContent=`With ${k} crew${k>1?'s':''}, ${say(b,'a 24-month average','the busiest stations')}. ${say(m,'Machine learning','that average')}${m.low<=0?', which is too close to call.':', a small gain for a model that must be maintained.'}`.replace(/\. M/,'. M');
+});
+// hours
+let day='Weekday';function hours(){const svg=$('hours'),w=svg.clientWidth,H=250,b=26,rows=D.heat.filter(h=>h.day_type===day),all=D.heat.map(h=>h.minutes/h.days),mx=Math.max(...all),n=24,cw=w/n;let h='';
+ for(let q=5;q<29;q++){const r=rows.find(z=>z.service_hour===q),v=r?r.minutes/r.days:0,bh=v/mx*(H-b-24),x=(q-5)*cw,hr=q%24,lab=(hr%12||12)+(hr<12?' a.m.':' p.m.');
+ h+=`<rect x="${x+1}" y="${H-b-bh}" width="${Math.max(2,cw-2)}" height="${bh}" rx="${Math.min(3,cw/3)}" fill="var(--brick)"/><rect data-t="<b>${lab}</b><br>${v.toFixed(1)} minutes a day" x="${x}" y="0" width="${cw}" height="${H-b}" fill="transparent"/>`;
+ if((q-5)%4===1)h+=`<text x="${x+cw/2}" y="${H-6}" font-size="13" text-anchor="middle" style="fill:var(--soft)">${lab.replace('.m.','m').replace(' ','')}</text>`}
+ svg.innerHTML=h+`<line x1="0" x2="${w}" y1="${H-b}" y2="${H-b}" stroke="var(--rule)"/>`}
+const hov=el=>{el.addEventListener('pointermove',e=>{const t=e.target.dataset?.t;t?showTip(e,t):hideTip()});el.addEventListener('pointerleave',hideTip)};hov($('hours'));hov($('trend'));
+seg($('daySeg'),[['Weekday','Weekdays'],['Weekend','Weekends']],'Weekday',v=>{day=v;hours()});
+// trend
+function trend(){const svg=$('trend'),w=svg.clientWidth,H=330,b=28,l=46,M=D.monthly,roll=k=>M.map((_,i)=>i<11?null:M.slice(i-11,i+1).reduce((a,r)=>a+r[k],0)/12),A=roll('delay_minutes'),C=roll('crew_minutes'),mx=8000,x=i=>l+(i-11)/(M.length-12)*(w-l-8),y=v=>12+(1-v/mx)*(H-b-12);let h='';
+ for(const v of[0,2000,4000,6000,8000])h+=`<line x1="${l}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${l-6}" y="${y(v)+4}" font-size="13" text-anchor="end" style="fill:var(--soft)">${v.toLocaleString('en-CA')}</text>`;
+ const yrs=M.map((r,i)=>[r.month_start,i]).filter(([d,i])=>i>=11&&d.slice(5,7)==='01');yrs.forEach(([d,i],j)=>{if(w>420||j%2===0)h+=`<text x="${x(i)}" y="${H-6}" font-size="13" text-anchor="middle" style="fill:var(--soft)">${d.slice(0,4)}</text>`});
+ for(const[k,c]of[[A,'var(--ink)'],[C,'var(--brick)']])h+=`<path d="${k.map((v,i)=>v==null?'':(i===11?'M':'L')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+ const e=Math.floor(M.length*.62);h+=`<text x="${x(e)}" y="${y(Math.max(...A.slice(e-6,e+8)))-10}" font-size="14" font-weight="700" text-anchor="middle">All delay</text><text x="${x(e)}" y="${y(Math.min(...C.slice(e-16,e+18)))+30}" font-size="14" font-weight="700" text-anchor="middle">Crew could respond</text>`;
+ const cw=(w-l-8)/(M.length-12);M.forEach((r,i)=>{if(i>=11)h+=`<rect data-t="<b>12 months to ${r.month_start.slice(0,7)}</b><br>${fmt(A[i])} minutes a month<br>${fmt(C[i])} a crew could respond to" x="${x(i)-cw/2}" y="0" width="${cw}" height="${H-b}" fill="transparent"/>`});svg.innerHTML=h}
+trend();const ro=new ResizeObserver(()=>{hours();trend()});ro.observe($('trend'));
+// causes
+{const t=D.categories.reduce((a,c)=>a+c.minutes,0),m=D.categories[0].minutes;$('causes').innerHTML=D.categories.map(c=>`<div class="r ${c.crew?'hot':''}"><span>${c.category}</span><i style="width:${c.minutes/m*100}%"></i><b>${one(c.minutes/t)}%</b></div>`).join('')}
+// table
+let key='crew_minutes',full=false;const cols=[['crew_minutes','Delay minutes'],['crew_delays','Delays'],['weekday_usage','Weekday riders'],['minutes_per_1000_riders','Minutes per 1,000 riders']];
+function table(){const r=[...D.scorecard].sort((a,b)=>b[key]-a[key]).slice(0,full?70:12);$('table').innerHTML=`<table class="num"><thead><tr><th>Station</th>${cols.map(([k,t])=>`<th><button data-k="${k}" aria-pressed="${k===key}">${t}</button></th>`).join('')}</tr></thead><tbody>${r.map(s=>`<tr><td>${s.station_name}</td>${cols.map(([k])=>`<td>${k==='minutes_per_1000_riders'?s[k].toFixed(1):fmt(s[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;$('more').textContent=full?'Show top 12':'Show all 70 stations'}
+$('table').onclick=e=>{const b=e.target.closest('button');if(b){key=b.dataset.k;table()}};$('more').onclick=()=>{full=!full;table()};table();
+}</script></body></html>

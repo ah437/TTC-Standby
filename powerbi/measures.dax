@@ -1,0 +1,62 @@
+// Standby: DAX measures. Create one measure per block in Power BI Desktop.
+// Relationships and check values are in powerbi/README.md.
+
+Incidents = COUNTROWS ( fct_incident )
+
+Delays = CALCULATE ( [Incidents], fct_incident[delay_minutes] > 0 )
+
+Delay Minutes = SUM ( fct_incident[delay_minutes] )
+
+Crew Minutes =
+CALCULATE ( [Delay Minutes], dim_delay_code[is_crew_addressable] = TRUE () )
+
+Crew Share = DIVIDE ( [Crew Minutes], [Delay Minutes] )
+
+Major Delays =
+CALCULATE ( [Incidents], fct_incident[delay_minutes] >= 15 )
+
+Average Delay When Delayed = DIVIDE ( [Delay Minutes], [Delays] )
+
+Delay Minutes PY =
+CALCULATE ( [Delay Minutes], SAMEPERIODLASTYEAR ( dim_date[date_day] ) )
+
+Delay Minutes YoY % =
+IF (
+    NOT ISBLANK ( [Delay Minutes PY] ),
+    DIVIDE ( [Delay Minutes] - [Delay Minutes PY], [Delay Minutes PY] )
+)
+
+Delay Minutes 12M Avg =
+VAR LastDay = MAX ( dim_date[date_day] )
+RETURN
+    DIVIDE (
+        CALCULATE (
+            [Delay Minutes],
+            DATESINPERIOD ( dim_date[date_day], LastDay, -12, MONTH )
+        ),
+        12
+    )
+
+// Usage is a typical weekday figure for each station, so it must not be summed over dates.
+Weekday Riders = SUM ( dim_station[weekday_usage] )
+
+Crew Minutes per 1000 Riders =
+DIVIDE ( [Crew Minutes], DIVIDE ( [Weekday Riders], 1000 ) )
+
+Station Rank by Crew Minutes =
+IF (
+    HASONEVALUE ( dim_station[station_name] ),
+    RANKX (
+        FILTER ( ALL ( dim_station ), dim_station[station_id] <> 0 ),
+        [Crew Minutes],,
+        DESC
+    )
+)
+
+// Backtest page. Use with a single-select slicer on policy_backtest[crews].
+Policy Coverage =
+DIVIDE ( SUM ( policy_backtest[covered_minutes] ), SUM ( policy_backtest[total_minutes] ) )
+
+Gain over Busiest Stations =
+[Policy Coverage]
+    - CALCULATE ( [Policy Coverage], policy_backtest[policy] = "Busiest stations" )

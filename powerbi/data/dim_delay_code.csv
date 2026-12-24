@@ -1,0 +1,229 @@
+delay_code,description,category,is_crew_addressable,is_in_published_list
+ERAC,Air Conditioning,Train doors and equipment,False,True
+ERBO,Body,Train doors and equipment,False,True
+ERCD,Consequential Delay (2nd Delay Same Fault),Train doors and equipment,False,True
+ERCO,Couplers,Train doors and equipment,False,True
+ERDB,Disc Brakes,Train doors and equipment,False,True
+ERDO,Door Problems - Faulty Equipment,Train doors and equipment,False,True
+ERHV,High Voltage,Train doors and equipment,False,True
+ERLT,Lighting System,Train doors and equipment,False,True
+ERLV,Low Voltage,Train doors and equipment,False,True
+ERME,RC&S Maintenance Error - (Human),Train doors and equipment,False,True
+ERNEA,No Equipment Available,Train doors and equipment,False,True
+ERNT,Equipment - No Trouble Found,Train doors and equipment,False,True
+ERO,RC&S Other,Train doors and equipment,False,True
+ERPR,Propulsion System,Train doors and equipment,False,True
+ERRA,Radio,Train doors and equipment,False,True
+ERTB,Track Brakes,Train doors and equipment,False,True
+ERTC,Train Control - VOBC,Train doors and equipment,False,True
+ERTL,Trainline System,Train doors and equipment,False,True
+ERTR,Trucks,Train doors and equipment,False,True
+ERVE,Vehicle,Train doors and equipment,False,True
+ERWA,Warning Alarm Systems,Train doors and equipment,False,True
+ERWS,Wind Shield,Train doors and equipment,False,True
+EUAC,Air Conditioning,Train doors and equipment,False,True
+EUAL,Alternating Current,Train doors and equipment,False,True
+EUATC,ATC RC&S Equipment,Train doors and equipment,False,True
+EUBK,Brakes,Train doors and equipment,False,True
+EUBO,Body,Train doors and equipment,False,True
+EUCA,Compressed Air,Train doors and equipment,False,True
+EUCD,Consequential Delay (2nd Delay Same Fault),Train doors and equipment,False,True
+EUCH,Chopper Control,Train doors and equipment,False,True
+EUCO,Couplers,Train doors and equipment,False,True
+EUDO,Door Problems - Faulty Equipment,Train doors and equipment,False,True
+EUECD,ECD / Line Mechanic Related Prob.,Train doors and equipment,False,True
+EUHV,High Voltage,Train doors and equipment,False,True
+EULT,Lighting System,Train doors and equipment,False,True
+EULV,Low Voltage,Train doors and equipment,False,True
+EUME,RC&S Maintenance Error - (Human),Train doors and equipment,False,True
+EUNEA,No Equipment Available,Train doors and equipment,False,True
+EUNT,Equipment - No Trouble Found,Train doors and equipment,False,True
+EUO,RC&S Other,Train doors and equipment,False,True
+EUOE,Rail Cars & Shops Opr. Error,Train doors and equipment,False,True
+EUOPO,OPTO RC&S Non-Train Door Monitoring,Train doors and equipment,False,True
+EUPI,Propulsion System,Train doors and equipment,False,True
+EUSC,Speed Control Equipment,Train doors and equipment,False,True
+EUTAC,Not in the published code list,Train doors and equipment,False,False
+EUTL,Trainline System,Train doors and equipment,False,True
+EUTM,Traction Motors,Train doors and equipment,False,True
+EUTR,Trucks,Train doors and equipment,False,True
+EUTRD,TR Cab Doors,Train doors and equipment,False,True
+EUVA,Warning Alarm Systems,Train doors and equipment,False,True
+EUVE,Work Vehicle,Train doors and equipment,False,True
+EUYRD,Yard/Carhouse Related Problems,Train doors and equipment,False,True
+MFO,Not in the published code list,Other,False,False
+MRCL,Divisional Clerk Related,Staffing and operations,False,True
+MRD,Door Problems - Passenger Related,Train doors and equipment,False,True
+MRDD,Door Problems - Debris Related,Train doors and equipment,False,True
+MREC,Misc. Engineering & Construction Related Problems,Staffing and operations,False,True
+MRESA,No Operator Immediately Available,Staffing and operations,False,True
+MRFS,Fire/Smoke Plan B - Source External to TTC,Other,False,True
+MRIE,Injured Employee,Staffing and operations,False,True
+MRLD,Labour Dispute - Subway,Other,False,True
+MRNOA,No Operator Immediately Available - Not E.S.A. Related,Staffing and operations,False,True
+MRO,Miscellaneous Other,Other,False,True
+MRPAA,Passenger Assistance Alarm Activated - No Trouble Found,Other,False,True
+MRPLA,Fire/Smoke Plan A,"Fire, weather and external",False,True
+MRPLB,Fire/Smoke Plan B,"Fire, weather and external",False,True
+MRPLC,Fire/Smoke Plan C,"Fire, weather and external",False,True
+MRPR1,Priority One - Train in Contact With Person,Priority one,False,True
+MRSAN,Unsanitary Vehicle,Other,False,True
+MRSTM,Scheduled Track Maintenance,Other,False,True
+MRTO,Timeout,Staffing and operations,False,True
+MRUI,Injured or ill Customer (On Train) - Transported,Other,False,True
+MRUIR,Injured or ill Customer (On Train) - Medical Aid Refused,Other,False,True
+MRWEA,Weather Reports / Related Delays,"Fire, weather and external",False,True
+MTAFR,Not in the published code list,Other,False,False
+MTO,Not in the published code list,Other,False,False
+MTUI,Not in the published code list,Other,False,False
+MUATC,ATC Project,Signals and train control,False,True
+MUBIO,Not in the published code list,Train cleanliness,True,False
+MUCL,Divisional Clerk Related,Staffing and operations,False,True
+MUCP,Closures - planned,Staffing and operations,False,True
+MUCSA,No collector available- e.s.a. related,Staffing and operations,False,True
+MUD,Door Problems - Passenger Related,Train doors and equipment,False,True
+MUDD,Door Problems - Debris Related,Train doors and equipment,False,True
+MUEC,Misc. Engineering & Construction Related Problems,Staffing and operations,False,True
+MUESA,No Operator Immediately Available,Staffing and operations,False,True
+MUFL,Not in the published code list,Other,False,False
+MUFM,Force Majeure,"Fire, weather and external",False,True
+MUFS,Fire/Smoke Plan B - Source External to TTC,"Fire, weather and external",False,True
+MUGD,Miscellaneous General Delays,Other,False,True
+MUI,Injured or ill Customer (On Train) - Transported,Medical,True,True
+MUIE,Injured Employee,Staffing and operations,False,True
+MUINF,Not in the published code list,Other,False,False
+MUIR,Injured or ill Customer (On Train) - Medical Aid Refused,Medical,True,True
+MUIRS,Injured or ill Customer (In Station) - Medical Aid Refused,Medical,True,True
+MUIS,Injured or ill Customer (In Station) - Transported,Medical,True,True
+MULD,Labour Dispute - Subway,Other,False,True
+MUNCA,No collector available - non esa related,Staffing and operations,False,True
+MUNOA,No Operator Immediately Available - Not E.S.A. Related,Staffing and operations,False,True
+MUO,Miscellaneous Other,Other,False,True
+MUODC,Overhead Door Contact,Other,False,True
+MUPAA,Passenger Assistance Alarm Activated - No Trouble Found,Passenger alarm,True,True
+MUPF,External power failure,"Fire, weather and external",False,True
+MUPLA,Fire/Smoke Plan A,"Fire, weather and external",False,True
+MUPLB,Fire/Smoke Plan B - Source TTC,"Fire, weather and external",False,True
+MUPLC,Fire/Smoke Plan C,"Fire, weather and external",False,True
+MUPR1,Priority One - Train in Contact With Person,Priority one,False,True
+MUSAN,Unsanitary Vehicle,Train cleanliness,True,True
+MUSC,Miscellaneous Speed Control,Signals and train control,False,True
+MUSE,Not in the published code list,Other,False,False
+MUTD,Training Department Related Delays,Staffing and operations,False,True
+MUTO,Misc. Transportation Other - Employee Non-Chargeable,Staffing and operations,False,True
+MUWEA,Weather Reports / Related Delays,"Fire, weather and external",False,True
+MUWR,Work Refusal,Staffing and operations,False,True
+PREL,Escalator/Elevator Incident,"Track, power and structures",False,True
+PRO,Other,"Track, power and structures",False,True
+PRS,Vcc/rciu/ccr,Signals and train control,False,True
+PRSA,Axle Counter Related,Signals and train control,False,True
+PRSL,Loop Related Failures,Signals and train control,False,True
+PRSO,Signals Other,Signals and train control,False,True
+PRSP,Signals Power Supply Related,Signals and train control,False,True
+PRST,Station Stairway Incident,Signals and train control,False,True
+PRSW,Switch Related,Signals and train control,False,True
+PRTST,Signals - Train Stops,"Track, power and structures",False,True
+PRW,Rail Defect/Fastenings/Power Rail,"Track, power and structures",False,True
+PUATC,ATC Signals Other,Signals and train control,False,True
+PUCBI,Central Logic Controller Failure,Signals and train control,False,True
+PUCSC,Signal Control Problem - Signals,Signals and train control,False,True
+PUCSS,Central Office Signalling System,Signals and train control,False,True
+PUDCS,Data Communications System Failure,Signals and train control,False,True
+PUEME,Electrical - maintenance error,"Track, power and structures",False,True
+PUEO,Electrical - other,"Track, power and structures",False,True
+PUEWZ,Electrical - work zone problems,"Track, power and structures",False,True
+PUFA,Not in the published code list,"Track, power and structures",False,False
+PUMEL,Escalator/Elevator Incident,Medical,True,True
+PUMO,Station Other,"Track, power and structures",False,True
+PUMST,Station Stairway Incident,Medical,True,True
+PUOPO,OPTO (COMMS) Train Door Monitoring,Train doors and equipment,False,True
+PUSAC,Signals Axle Counter Block Failure,Signals and train control,False,True
+PUSBE,Beacon Failure,Signals and train control,False,True
+PUSCA,SCADA Related Problems,Signals and train control,False,True
+PUSCR,Subway Car Radio Fault,Signals and train control,False,True
+PUSEA,EAS Failure,Signals and train control,False,True
+PUSI,Signals or Related Components Failure,Signals and train control,False,True
+PUSIO,Smart IO Failure,Signals and train control,False,True
+PUSIS,Signals Track Weather Related,Signals and train control,False,True
+PUSLC,Signals Line Countroller Failure,Signals and train control,False,True
+PUSNT,Signal Problem - No Trouble,Signals and train control,False,True
+PUSO,S/E/C Department Other,Signals and train control,False,True
+PUSRA,Subway Radio System Fault,Signals and train control,False,True
+PUSSW,Track Switch Failure - Signal Related Problem,Signals and train control,False,True
+PUSTC,Signals - Track Circuit Problems,Signals and train control,False,True
+PUSTP,Traction Power or Related Components Failure,Signals and train control,False,True
+PUSTS,Signals - Train Stops,Signals and train control,False,True
+PUSWZ,Work Zone Problems - Signals,Signals and train control,False,True
+PUSZC,Signals Zone Countroller Failure,Signals and train control,False,True
+PUTCD,T & S Contractor Problems,"Track, power and structures",False,True
+PUTD,Track Level Debris - Controllable,"Track, power and structures",False,True
+PUTDN,Debris At Track Level - Uncontrollable,"Track, power and structures",False,True
+PUTIJ,Insulated Joint Related Problem,"Track, power and structures",False,True
+PUTIS,Ice / Snow Related Problems,"Track, power and structures",False,True
+PUTNT,T&S Related Problem - NTF,"Track, power and structures",False,True
+PUTO,T&S Other,"Track, power and structures",False,True
+PUTOE,T & S Operator Related Problems,"Track, power and structures",False,True
+PUTR,Rail Related Problem,"Track, power and structures",False,True
+PUTS,Structure Related Problem,"Track, power and structures",False,True
+PUTSC,Signal Control Problem - Track,Signals and train control,False,True
+PUTSM,Track Switch Failure - Track Related Problem,"Track, power and structures",False,True
+PUTTC,Track Circuit Problems - Re: Defective Bolts/Bonding,"Track, power and structures",False,True
+PUTTP,Traction Power Rail Related,"Track, power and structures",False,True
+PUTWZ,Work Zone Problems - Track,"Track, power and structures",False,True
+SRAE,Assault / Employee Involved,Other,False,True
+SRAP,Assault / Patron Involved,Other,False,True
+SRBT,Bomb Threat,"Fire, weather and external",False,True
+SRCOL,Collector Booth Alarm Activated,Other,False,True
+SRDP,Disorderly Patron,Other,False,True
+SREAS,Emergency Alarm Station Activation,Other,False,True
+SRO,Passenger Other,Other,False,True
+SRSA,Sexual Assault,Other,False,True
+SRSP,Suspicious Package,Other,False,True
+SRUT,Unauthorized at Track Level,Other,False,True
+STAE,Not in the published code list,Other,False,False
+STDP,Not in the published code list,Other,False,False
+STO,Not in the published code list,Other,False,False
+SUAE,Assault / Employee Involved,Security,True,True
+SUAP,Assault / Patron Involved,Security,True,True
+SUBT,Bomb Threat,"Fire, weather and external",False,True
+SUCOL,Collector Booth Alarm Activated,Other,False,True
+SUDP,Disorderly Patron,Security,True,True
+SUEAS,Emergency Alarm Station Activation,Passenger alarm,True,True
+SUG,Graffiti / Scratchiti,Other,False,True
+SUL,Not in the published code list,Other,False,False
+SUO,Passenger Other,Security,True,True
+SUPD,Not in the published code list,Other,False,False
+SUPOL,Held By Polce - Non-TTC Related,"Fire, weather and external",False,True
+SUROB,Robbery,Security,True,True
+SUSA,Sexual Assault,Security,True,True
+SUSP,Suspicious Package,"Fire, weather and external",False,True
+SUUT,Unauthorized at Track Level,Security,True,True
+TFPD,Not in the published code list,Other,False,False
+TRDOE,Doors Open in Error,Staffing and operations,False,True
+TRNCA,Not in the published code list,Staffing and operations,False,False
+TRNIP,Operator Not In Position,Staffing and operations,False,True
+TRNOA,No Operator Immediately Available,Staffing and operations,False,True
+TRO,Transportation Department - Other,Staffing and operations,False,True
+TRSET,Train Controls Improperly Shut Down,Staffing and operations,False,True
+TRST,Storm Trains,Staffing and operations,False,True
+TRTC,Transit Control Related Problems,Staffing and operations,False,True
+TUATC,ATC Operator Related,Staffing and operations,False,True
+TUAV,Not in the published code list,Staffing and operations,False,False
+TUCC,Transit Control Related Problems,Staffing and operations,False,True
+TUDOE,Doors Open in Error,Staffing and operations,False,True
+TUKEY,Two Drum Switch Keys Activated,Staffing and operations,False,True
+TUML,Mainline Storage,Staffing and operations,False,True
+TUMVS,Operator Violated Signal,Staffing and operations,False,True
+TUNCA,No collector available,Staffing and operations,False,True
+TUNIP,Operator Not In Position,Staffing and operations,False,True
+TUNOA,No Operator Immediately Available,Staffing and operations,False,True
+TUO,Transportation Department - Other,Staffing and operations,False,True
+TUOPO,OPTO Operator Related,Staffing and operations,False,True
+TUOS,Operator Overshot Platform,Staffing and operations,False,True
+TUS,Crew Unable to Maintain Schedule,Staffing and operations,False,True
+TUSC,Operator Overspeeding,Staffing and operations,False,True
+TUSET,Train Controls Improperly Shut Down,Staffing and operations,False,True
+TUST,Storm Trains,Staffing and operations,False,True
+TUSUP,Supervisory Error,Staffing and operations,False,True
+TUUR,Unauthorized train reversal by operator,Staffing and operations,False,True
+XXXXX,Not in the published code list,Other,False,False
