@@ -13,3 +13,7 @@
 **Why a one-month publication lag?** A plan for June is made in May, when the latest complete month is April. Using May would give the plan data it could not have had.
 
 **Why is weather not in the forecast?** Posts are set weeks ahead, when no useful daily forecast exists.
+
+**What if the City renames a column?** Known variants are accepted, and the list is in `standby/contract.py`. An unknown name stops the load with a message that says which column is missing. The previous data stays in place.
+
+**Why reload a whole file and not just new rows?** The City reissues the current file each month and can correct old entries. Rows have no stable ID, so replacing the file's rows is the only way to pick up corrections without duplicates.

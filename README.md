@@ -29,17 +29,17 @@ More detail is in [docs/findings.md](docs/findings.md).
 
 ```mermaid
 flowchart LR
-    A[Toronto Open Data<br/>subway delay logs] --> C[Python<br/>checksum and load]
+    A[Toronto Open Data<br/>subway delay logs] --> C[Python<br/>data contract and<br/>incremental load]
     B[TTC ridership<br/>Open-Meteo weather] --> C
     C --> D[(PostgreSQL<br/>raw)]
-    D --> E[dbt<br/>staging, star schema<br/>35 tests]
+    D --> E[dbt<br/>staging, star schema<br/>36 tests]
     E --> F[Forecast and<br/>crew optimiser]
     F --> G[45-month<br/>backtest]
     G --> H[Web dashboard]
     G --> I[Power BI tables<br/>and DAX]
 ```
 
-1. **Load.** Eight raw files are checked against recorded checksums and loaded unchanged.
+1. **Load.** Each file is checked against a recorded checksum and a [data contract](standby/contract.py). Unchanged files are skipped, changed files replace only their own rows, and a failed load leaves the old data in place. Bad rows go to a reject table with a reason, and every attempt is logged.
 2. **Clean.** The location field has 2,124 spellings, from `YONGE BD STATION` to `KIPLING STATION - PLAT`. [Rules](standby/stations.py) sort them into 70 stations, segments, yards and whole lines. Only 0.15% cannot be placed.
 3. **Model.** dbt builds a star schema and tests it. One test confirms that no incident is lost between the raw files and the fact table.
 4. **Plan.** Choosing posts is a *maximum coverage* problem. Integer programming finds the exact best answer, so differences between policies come from their inputs, not the solver.
