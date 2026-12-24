@@ -1,0 +1,39 @@
+{
+  "dataset": "ttc-subway-delay-data",
+  "source": "Toronto Open Data, snapshot covering 2018-01-01 to 2026-09-30",
+  "recorded_at": "2026-12-24T02:39:28+00:00",
+  "files": {
+    "ttc-subway-delay-data-2018.xlsx": {
+      "bytes": 1087991,
+      "sha256": "bf4aadf4f8046f12ceaef41d1fbc55c457dba86a64dbe77c516cb4185e79cd36"
+    },
+    "ttc-subway-delay-data-2019.xlsx": {
+      "bytes": 1012697,
+      "sha256": "007b355fd8bb88d0bfe62b973f37751cf265560c28b1705db0c175dd2a6e7edd"
+    },
+    "ttc-subway-delay-data-2020.xlsx": {
+      "bytes": 782670,
+      "sha256": "54e244dd71cc10ab3176cfcdbc746c6d2a47b3aa5672754dba6479ce2e4621fe"
+    },
+    "ttc-subway-delay-data-2021.xlsx": {
+      "bytes": 889437,
+      "sha256": "2486e8774edb82180a1cc58592e2e0895d5c4d601ab752b22f9b432bb9dd3629"
+    },
+    "ttc-subway-delay-data-2022.xlsx": {
+      "bytes": 1087107,
+      "sha256": "10caf853f2fe1d5c46b24036c1481b38bb23777abd2709632f38df7474519760"
+    },
+    "ttc-subway-delay-data-2023.xlsx": {
+      "bytes": 1237103,
+      "sha256": "8802d81fe2d1f595b55e84032e430e76db6c1042c14007fbd94d2edd19f51ea0"
+    },
+    "ttc-subway-delay-data-2024.xlsx": {
+      "bytes": 1423602,
+      "sha256": "cf940f861e3e29050751084f08a2852b5bb48ce9dfb2a20ac1bbff7db0b25112"
+    },
+    "ttc-subway-delay-data-since-2025.csv": {
+      "bytes": 3234026,
+      "sha256": "06d22d47b6634c81ab6944b3ced3dfe5c1ee6bffd009df17afcd3ffaa8248c55"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+shift_id,day_type,daypart,shift_name,start_hour,end_hour,hours_per_day
+1,Weekday,AM peak,Weekday AM peak,5,10,5
+2,Weekday,Midday,Weekday midday,10,15,5
+3,Weekday,PM peak,Weekday PM peak,15,19,4
+4,Weekday,Evening,Weekday evening,19,29,10
+5,Weekend,AM peak,Weekend morning,5,10,5
+6,Weekend,Midday,Weekend midday,10,15,5
+7,Weekend,PM peak,Weekend afternoon,15,19,4
+8,Weekend,Evening,Weekend evening,19,29,10
