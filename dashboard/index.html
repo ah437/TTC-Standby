@@ -3,15 +3,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Standby: subway crew planner</title>
 <meta name="claude:search" content="An interactive dashboard for deciding where Toronto subway response crews should wait. Tap stations on a map to place crews and see how much delay they would reach, compared with the best plan. Also shows a backtest of planning policies, delays by hour, trend, causes and a station table. Transit analytics, operations planning, coverage optimiser.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#1d1a17,#f3efe9);--soft:light-dark(#5d574f,#b3aba0);--rule:light-dark(#cfcac2,#3b3631);--brick:light-dark(#c8371e,#f0674c);--quiet:light-dark(#a39c92,#7d766d)}
+:root{color-scheme:light dark;--bg:light-dark(#f1f1f1,#121212);--panel:light-dark(#fff,#1e1e1e);--ink:light-dark(#1a1a1a,#f4f4f4);--soft:light-dark(#5a5a5a,#b4b4b4);--rule:light-dark(#d5d5d5,#3a3a3a);--brick:light-dark(#da291c,#ff5a4c);--quiet:light-dark(#a0a0a0,#7c7c7c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,3vw,36px)}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.panel h2::before{content:"";display:block;width:44px;height:6px;background:var(--brick);margin-bottom:14px}
 p{margin:0 0 12px;max-width:66ch}.soft{color:var(--soft);font-size:14px}
 section{padding:clamp(32px,5vw,60px) 0}.panel{background:var(--panel);padding:clamp(16px,2.4vw,28px)}
 .num{font-variant-numeric:tabular-nums}svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--ink)}
@@ -22,7 +23,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{padding:clamp(22px,3.5vw,40px) 0 18px}header p{margin-top:12px;font-size:17px}
+.top{background:#1a1a1a;color:#fff;border-block:7px solid #da291c}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}.top b{font-size:25px;letter-spacing:.12em}.top span{font-size:15px;color:#d0d0d0;text-align:right}
+header{padding:clamp(22px,3.5vw,40px) 0 18px}header p{margin-top:12px;font-size:18px}
 .plan{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--panel)}
 .map{padding:14px;border-right:1px solid var(--rule)}#map{touch-action:manipulation;cursor:pointer;aspect-ratio:1.42}
 .side{padding:22px;display:flex;flex-direction:column;gap:16px}.side label{font-size:14px;color:var(--soft);display:grid;gap:5px}
@@ -32,6 +34,7 @@ header{padding:clamp(22px,3.5vw,40px) 0 18px}header p{margin-top:12px;font-size:
 .posts{display:flex;flex-wrap:wrap;gap:6px}.posts button{min-height:44px;font-size:14px;padding:0 10px}
 @media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.map{border:0;border-bottom:1px solid var(--rule);padding:8px}.side{padding:16px}}
 </style>
+<div class="top"><div class="wrap"><b>STANDBY</b><span>Subway crew planner</span></div></div>
 <div class="wrap"><header>
 <h1>Put crews where delays happen, not where the crowds are</h1>
 <p>More than four in ten subway delay minutes in Toronto start with a person in trouble: someone ill, a fight, someone at track level. A crew nearby can respond. Tap stations to place crews, then see how much of that delay they could reach.</p>
@@ -70,10 +73,10 @@ header{padding:clamp(22px,3.5vw,40px) 0 18px}header p{margin-top:12px;font-size:
 <style>table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{font-size:14px;font-weight:500;color:var(--soft);vertical-align:bottom}
 th button{border:0;background:none;padding:0;text-align:inherit;min-height:44px;color:inherit}th button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700;text-decoration:underline 2px var(--brick);text-underline-offset:5px}td:first-child{font-weight:500}@media(max-width:600px){table{font-size:13px}th button{font-size:13px}th,td{padding:8px 4px}}</style>
 <section style="padding-top:0"><div class="wrap"><div class="panel"><h2>Quiet stations can be trouble spots</h2>
-<p>Rosedale is one of the least-used stations in the system, yet it ranks 11th of 70 for delay a crew could respond to. That gap is why ranking by ridership falls short.</p>
+<p>Rosedale is one of the least-used stations in the system, yet it ranks 17th of 70 for the number of delays a crew could respond to. That gap is why ranking by ridership falls short.</p>
 <div id="table"></div><button id="more" style="margin-top:14px"></button></div></div></section>
 
-<section style="background:var(--ink);color:var(--bg)"><div class="wrap two"><div><h2>Read this before acting on it</h2></div><div>
+<section style="background:#1a1a1a;color:#f4f4f4;border-top:7px solid #da291c"><div class="wrap two"><div><h2>Read this before acting on it</h2></div><div>
 <p>Reach is not minutes saved. These figures count delay that began near a crew. How much a crew would shorten it is unknown and needs a pilot.</p>
 <p>The log records where a delay was logged, not how many riders it held up. Travel time between stops is not modelled.</p>
 <p>Station usage is for a typical weekday, September 2023 to August 2024. Priority-one incidents are excluded from planning.</p>
@@ -95,7 +98,7 @@ const hub=S[ix['Bay']],raw=s=>[(s.longitude-hub.longitude)*.723,hub.latitude-s.l
 const P=S.map(s=>{const [a,b]=raw(s),d=Math.hypot(a,b);const f=d?Math.pow(d,.62)/d:0;return[a*f,b*f]});
 const px=P.map(p=>p[0]),py=P.map(p=>p[1]),mn=a=>Math.min(...a),mxx=a=>Math.max(...a);
 const X=s=>45+(P[ix[s.station_name]][0]-mn(px))/(mxx(px)-mn(px))*910,Y=s=>40+(P[ix[s.station_name]][1]-mn(py))/(mxx(py)-mn(py))*600;
-const line={1:'#d9a400',2:'#2f8a4c',4:'#8a3a86'};
+const line={1:'#f0b800',2:'#1e8a45',4:'#9b2a86'};
 const state={shift:3,reach:2,posts:[]};
 D.shifts.forEach(s=>$('shift').add(new Option(s.shift_name,s.shift_id,false,s.shift_id===3)));
 $('add').add(new Option('Choose…',''));[...S].sort((a,b)=>a.station_name.localeCompare(b.station_name)).forEach(s=>$('add').add(new Option(s.station_name,ix[s.station_name])));
