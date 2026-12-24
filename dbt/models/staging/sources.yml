@@ -4,6 +4,10 @@ sources:
     description: Files loaded exactly as published. Every delay column is still text.
     tables:
       - name: subway_delays
+      - name: load_audit
+        description: One row per load attempt, with checksum, row counts and any error.
+      - name: rejected_rows
+        description: Rows that broke the data contract, with the reason.
       - name: location_aliases
         description: One row per spelling of the location field, produced by standby/stations.py.
         columns:
