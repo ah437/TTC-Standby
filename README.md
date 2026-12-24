@@ -60,7 +60,7 @@ python -m standby all
 The data is included, so the full run takes a few minutes and needs no accounts. Then open `dashboard/index.html`.
 
 ```bash
-pytest                         # unit tests
+python -m pytest               # unit and database tests
 python analysis/robustness.py  # sensitivity checks, weather model, 2009 posts
 python -m standby extract      # optional: fetch newer data from the open data portal
 ```
