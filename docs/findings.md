@@ -14,7 +14,7 @@ The network now loses far more time than it did: a 12-month average of 6,139 min
 
 ## 2. Crowds are a poor guide to trouble
 
-*Measured, same period.* Rosedale ranks 68th of 70 stations for ridership and 11th for crew-addressable delay. Spadina, Kennedy and College also rank higher for delay than for riders.
+*Measured, same period.* Rosedale ranks 68th of 70 stations for ridership but 17th for the number of crew-addressable delays. It ranks even higher, 11th, for delay minutes, but one 180-minute incident explains that, so the count is the fairer measure. Spadina, Kennedy and College also rank higher for delay than for riders.
 
 ## 3. History beats crowds when crews are few
 
@@ -60,6 +60,14 @@ These are associations from few extreme days, and six comparisons were made. Onl
 *Measured, January 2023 to September 2026.* The morning posts announced in March 2009 (Bloor-Yonge and Spadina) sit within two stops of 32.0% of weekday morning crew-addressable delay. The best pair in hindsight reaches 37.2%. The afternoon posts (Union and Eglinton) reach 18.3%, against 33.9% for the best pair.
 
 This does not grade the 2009 decision. That programme answered medical calls only, and the subway was a different network.
+
+## 8. Early signs can rank delays by risk
+
+*Tested on 2026, which the model had not seen.* A logistic model in R uses the type of problem, hour, line, day and station ridership to flag crew-addressable delays of 15 minutes or more. Its AUC is 0.72 (95% interval 0.70 to 0.75), and the riskiest fifth of delays held 40% of the long ones. Its probabilities run high: it expected 12.3% and 8.0% happened. Details are in [`r/`](../r).
+
+## 9. Trouble is steady, not a few terrible days
+
+*Measured, October 2025 to September 2026.* The worst tenth of days carried about 20% of crew-addressable delay minutes. This comes from the SQL in [`snowflake/`](../snowflake).
 
 ## Do the conclusions hold under other assumptions?
 

@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 the Standby author
+Copyright (c) 2026 ah437
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,5 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The MIT licence covers the code only. Files in data/ keep their own licences,
+The MIT licence covers the code and the original artwork. The Jost font in
+assets/fonts has its own licence, assets/fonts/OFL.txt. Files in data/ keep their own licences,
 described in docs/data-sources.md.

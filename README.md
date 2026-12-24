@@ -1,87 +1,138 @@
+<p align="center">
+  <img src="assets/arrival.gif" width="100%" alt="A subway train pulls into Standby station, opens its doors and leaves. The platform sign reads: Where should help wait?">
+</p>
+
 # Standby
 
-**Where should the TTC position its subway response crews?**
+**If the TTC had a few response crews to place in the subway, which stations should they wait at?**
 
-More than four in ten subway delay minutes in Toronto start with a person in trouble: someone ill, a fight, someone at track level, an alarm. A crew waiting nearby can respond. The TTC has tried this before. In 2008 it [posted a paramedic at Bloor-Yonge](https://www.ttc.ca/news/2008/August/TTC-and-Toronto-EMS-Launch-Paramedic-Pilot-Project), then [added Spadina, Union and Eglinton](https://www.ttc.ca/News/2009/March/TTC_and_Toronto_EMS_place_more_paramedics_in_Toronto_subwa.jsp) in 2009.
+Hi, I'm a Business Technology Management student at Toronto Metropolitan University. I built Standby to answer that question using 183,487 real subway incidents.
 
-Standby takes 183,000 incidents logged since 2018, works out the best posts for each shift, and replays 45 months of history to see whether those posts would have been the right ones.
+- **The problem:** more than 4 in 10 delay minutes start with a person in trouble, like someone ill, a fight, or someone at track level. A crew nearby could help, but you can't put one at every station.
+- **What I found:** past delays tell you where to put crews better than ridership does. With two crews, that means 32% of those delay minutes start near a crew, compared with 28% at the two busiest stations.
+- **The surprise:** machine learning barely beat a simple 24-month average, so I recommend the average.
 
-![Placing crews on the subway map](docs/images/planner.gif)
+**Built with** Python, SQL, R, PostgreSQL, dbt, Snowflake and JavaScript.
+
+![Placing crews on the subway map and watching the score change](docs/images/planner.gif)
+
+*The dashboard. Tap stations to place crews and see how your plan compares with the best one.*
+
+<img src="assets/dividers/findings.png" width="100%" alt="">
 
 ## What I found
 
-| Question | Answer |
-|---|---|
-| Is it enough to send crews to the busiest stations? | No. With two crews per shift, posts chosen from delay history reach **32.1%** of the delay a crew could respond to. The two busiest stations reach **28.0%**. |
-| Does machine learning choose better posts? | Barely. With four crews it gains **0.7 points** over a plain 24-month average, and the 95% interval (0.0 to 1.4) touches zero. I would not run a model for that. |
-| Do posts need to move every month? | No. Posts set once each January did as well as posts updated monthly (**50.3%** and **49.8%** with four crews). |
-| Does bad weather call for a different plan? | Not for these crews. Snow of 5 cm or more went with about **50% more** equipment and track delays, but no measurable change in the delays a crew responds to. Only 18 such days are in the data. |
+### Going where the crowds are isn't enough
 
-![Share of delay reached by each policy](docs/images/backtest.png)
+I replayed 45 months of history. Each month, every plan picked its stations using only data that would have been out by then. Then I checked what really happened.
 
-**My recommendation:** set posts once a year from a 24-month average, and start with a pilot. With four crews per shift, about 17,000 of the 34,000 crew-addressable delay minutes logged at stations each year began within two stops of a post.
+![Share of delay minutes that started near a crew, for each way of planning](docs/images/backtest.png)
 
-That is reach, not savings. Nobody knows from this data how much a nearby crew shortens a delay. If it were 10%, the gain would be about 1,700 minutes a year; at 25%, about 4,300. Those two rates are my assumptions, and measuring the real one is the reason for a pilot. It cannot be a quick one: in simulations, a [randomised pilot](docs/pilot-design.md) needed six months to a year to detect even a 30% improvement reliably.
+Rosedale shows why. It ranks 68th out of 70 stations for riders, but 17th for delays a crew could help with.
 
-More detail is in [docs/findings.md](docs/findings.md).
+### Crews can stay put for a year
+
+Moving crews around every month did no better than choosing stations once each January. That's good news, because a fixed plan is much easier to staff.
+
+### You can sort of tell which delays will drag on
+
+I used R to ask whether the time, place and type of problem can flag a long delay early. Partly, yes. The riskiest fifth of delays included 40% of the ones that lasted 15 minutes or more.
+
+![Predicted and actual share of long delays, by risk group](r/figures/long_delay_risk.png)
+
+The model guessed too high in 2026, when long delays were less common than before. I'd use it to rank delays, not to quote exact odds.
+
+### Snow is a different problem
+
+Days with 5 cm of snow or more had about 50% more equipment and track delays, but no clear change in the delays crews handle. I got the same answer in Python and in R. There were only 18 of those days, so I wouldn't lean on it too hard.
+
+### What I can't tell you
+
+Being close to a delay isn't the same as fixing it. This data can't show how much time a crew would save, so I worked out [what a fair trial would take](docs/pilot-design.md). The answer is six months to a year. A quick three-month test would probably miss even a 30% improvement.
+
+All the numbers are in [the full findings](docs/findings.md).
+
+<img src="assets/dividers/how.png" width="100%" alt="">
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Toronto Open Data<br/>subway delay logs] --> C[Python<br/>data contract and<br/>incremental load]
-    B[TTC ridership<br/>Open-Meteo weather] --> C
-    C --> D[(PostgreSQL<br/>raw)]
-    D --> E[dbt<br/>staging, star schema<br/>36 tests]
-    E --> F[Forecast and<br/>crew optimiser]
-    F --> G[45-month<br/>backtest]
-    G --> H[Web dashboard]
-    G --> I[Power BI tables<br/>and DAX]
-```
+![Diagram drawn like a transit map. City data goes through Python into PostgreSQL and dbt, then splits into three lines: R, the planner and dashboard, and Snowflake with Power BI](docs/images/architecture.png)
 
-1. **Load.** Each file is checked against a recorded checksum and a [data contract](standby/contract.py). Unchanged files are skipped, changed files replace only their own rows, and a failed load leaves the old data in place. Bad rows go to a reject table with a reason, and every attempt is logged.
-2. **Clean.** The location field has 2,124 spellings, from `YONGE BD STATION` to `KIPLING STATION - PLAT`. [Rules](standby/stations.py) sort them into 70 stations, segments, yards and whole lines. Only 0.15% cannot be placed.
-3. **Model.** dbt builds a star schema and tests it. One test confirms that no incident is lost between the raw files and the fact table.
-4. **Plan.** Choosing posts is a *maximum coverage* problem. Integer programming finds the exact best answer, so differences between policies come from their inputs, not the solver.
-5. **Backtest.** Each month's plan sees only data that would have been published by then. A [test](tests/test_forecast.py) corrupts the hidden months and checks that the plan does not change.
-
-## Run it
-
-You need Python 3.11 or newer, and Docker for the database.
-
-```bash
-git clone <this repository> && cd ttc-standby
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-docker compose up -d
-python -m standby all
-```
-
-The data is included, so the full run takes a few minutes and needs no accounts. Then open `dashboard/index.html`.
-
-```bash
-python -m pytest               # unit and database tests
-python analysis/robustness.py  # sensitivity checks, weather model, 2009 posts
-python analysis/pilot_design.py  # how long a pilot must run
-python -m standby extract      # optional: fetch newer data from the open data portal
-```
-
-## Find your way around
-
-| Folder | What is in it |
+| Tool | What it does here |
 |---|---|
-| [`standby/`](standby) | Pipeline: extract, load, station matching, forecast, optimiser, backtest |
-| [`dbt/`](dbt) | Warehouse models and data tests |
-| [`analysis/`](analysis) | Tests of the conclusions under other assumptions, and the pilot simulation |
-| [`dashboard/`](dashboard) | Interactive dashboard, no server needed |
-| [`powerbi/`](powerbi) | Star schema tables, DAX measures and build guide |
-| [`docs/`](docs) | [Findings](docs/findings.md), [pilot design](docs/pilot-design.md), [data sources](docs/data-sources.md), [data dictionary](docs/data-dictionary.md), [decisions](docs/decisions.md) |
+| **Python** | Checks and loads the data, picks crew stations and runs the backtest |
+| **PostgreSQL and dbt** | Turn messy logs into clean tables, with 36 checks on every run |
+| **R** | Explores the data, double-checks the snow result and predicts long delays. [More](r) |
+| **Snowflake** | Copies the finished tables to the cloud, so reports don't depend on my laptop. [More](snowflake) |
+| **JavaScript** | Runs the interactive dashboard |
 
-## Limits
+The messiest part was the station names. The TTC log has 2,124 ways of writing a location, like `YONGE BD STATION` or `KIPLING STATION - PLAT`. [My rules](standby/stations.py) match them to 70 real stations, and only 0.15% are left over.
 
-- The log shows where a delay was recorded, not how many riders it held up.
-- Reach is counted in stops. Real travel time during a disruption would be longer.
-- Which delay codes a crew could respond to is my judgement. The list is in [`delay_codes.csv`](data/reference/delay_codes.csv) and easy to change.
-- Priority-one incidents are left out of planning on purpose. They need a different response from the one studied here.
+**Where things stand:** the Snowflake code is tested on a local stand-in, not a live account yet. The Power BI tables and formulas are ready, but the report isn't built yet.
 
-An independent student project. Not affiliated with or endorsed by the TTC. Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/). Weather data by [Open-Meteo](https://open-meteo.com/), CC BY 4.0.
+<img src="assets/dividers/run.png" width="100%" alt="">
+
+## Run it yourself
+
+You need Python 3.11 or newer, and Docker for the database. The data is included.
+
+```bash
+git clone https://github.com/ah437/ttc-standby.git
+cd ttc-standby
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+docker compose up -d               # starts PostgreSQL
+python -m standby all              # takes a few minutes
+```
+
+Then open `dashboard/index.html` in your browser.
+
+<details>
+<summary>More commands</summary>
+
+```bash
+python -m pytest                   # tests
+python -m standby publish-local    # the Snowflake steps, no account needed
+python -m standby extract          # get newer data from the City
+python analysis/robustness.py      # do the results hold up under other assumptions?
+python analysis/pilot_design.py    # how long would a trial need to run?
+
+# R 4.1 or newer, with dplyr, ggplot2, mgcv and MASS
+Rscript r/01_explore.R
+Rscript r/02_check_weather.R
+Rscript r/03_long_delays.R
+```
+
+</details>
+
+<details>
+<summary>What's in each folder</summary>
+
+| Folder | What's inside |
+|---|---|
+| `standby/` | The Python pipeline |
+| `dbt/` | SQL models and data checks |
+| `r/` | R scripts and their charts |
+| `snowflake/` | Snowflake setup, loading and analysis |
+| `analysis/` | Extra checks on the results |
+| `dashboard/` | The interactive dashboard |
+| `powerbi/` | Tables, formulas and a guide for a Power BI report |
+| `docs/` | [Findings](docs/findings.md), [pilot design](docs/pilot-design.md), [data sources](docs/data-sources.md), [data dictionary](docs/data-dictionary.md) and [decisions](docs/decisions.md) |
+| `tests/` | Automated tests |
+
+</details>
+
+<img src="assets/dividers/learned.png" width="100%" alt="">
+
+## What I learned
+
+- **Try the simple answer first.** Machine learning looked good until I compared it with a longer average. Without that check, I would have recommended a model nobody needs.
+- **Cleaning is most of the work.** One station can be spelled dozens of ways, and an incident at 1 a.m. belongs to the night before.
+- **One bad day can fool you.** A single 180-minute incident pushed Rosedale up my rankings, so I now compare stations by how many delays they have, not just minutes.
+- **Saying "I don't know" is useful.** The pilot plan came from admitting what the data can't show.
+
+---
+
+This is an independent student project. It isn't connected to or endorsed by the TTC, and the artwork is original. It contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/). Weather data is from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
