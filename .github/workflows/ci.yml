@@ -23,5 +23,13 @@ jobs:
       - run: python -m pytest -q
       - name: Run the whole pipeline on the committed snapshot
         run: python -m standby all
+      - name: Publish to a local stand-in for Snowflake and reconcile
+        run: python -m standby publish-local
+      - name: Run the R analysis
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends r-base-core r-cran-ggplot2 r-cran-dplyr r-cran-mgcv r-cran-mass
+          mkdir -p ~/.fonts && cp assets/fonts/*.ttf ~/.fonts/ && fc-cache -f
+          for script in r/0*.R; do Rscript "$script"; done
       - uses: actions/upload-artifact@v4
         with: {name: dashboard, path: dashboard/}
