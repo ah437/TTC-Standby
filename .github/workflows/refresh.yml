@@ -1,0 +1,36 @@
+# Pulls the newest open data once a month, rebuilds everything and opens a pull request.
+# A person reviews the change before it is merged: new data can break old assumptions.
+name: Monthly refresh
+on:
+  schedule: [{cron: "17 9 20 * *"}]
+  workflow_dispatch:
+permissions: {contents: write, pull-requests: write}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: standby, POSTGRES_PASSWORD: standby, POSTGRES_DB: standby}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U standby" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m standby extract
+      - run: python -m standby all
+      - name: Open a pull request if anything changed
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git diff --quiet && exit 0
+          branch="refresh-$(date +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch" && git add data dashboard powerbi
+          git commit -m "Refresh open data" && git push -u origin "$branch"
+          gh pr create --fill
