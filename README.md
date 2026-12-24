@@ -21,7 +21,7 @@ Standby takes 183,000 incidents logged since 2018, works out the best posts for 
 
 **My recommendation:** set posts once a year from a 24-month average, and start with a pilot. With four crews per shift, about 17,000 of the 34,000 crew-addressable delay minutes logged at stations each year began within two stops of a post.
 
-That is reach, not savings. Nobody knows from this data how much a nearby crew shortens a delay. If it were 10%, the gain would be about 1,700 minutes a year; at 25%, about 4,300. Those two rates are my assumptions, and measuring the real one is the reason for a pilot.
+That is reach, not savings. Nobody knows from this data how much a nearby crew shortens a delay. If it were 10%, the gain would be about 1,700 minutes a year; at 25%, about 4,300. Those two rates are my assumptions, and measuring the real one is the reason for a pilot. It cannot be a quick one: in simulations, a [randomised pilot](docs/pilot-design.md) needed six months to a year to detect even a 30% improvement reliably.
 
 More detail is in [docs/findings.md](docs/findings.md).
 
@@ -62,6 +62,7 @@ The data is included, so the full run takes a few minutes and needs no accounts.
 ```bash
 python -m pytest               # unit and database tests
 python analysis/robustness.py  # sensitivity checks, weather model, 2009 posts
+python analysis/pilot_design.py  # how long a pilot must run
 python -m standby extract      # optional: fetch newer data from the open data portal
 ```
 
@@ -71,10 +72,10 @@ python -m standby extract      # optional: fetch newer data from the open data p
 |---|---|
 | [`standby/`](standby) | Pipeline: extract, load, station matching, forecast, optimiser, backtest |
 | [`dbt/`](dbt) | Warehouse models and data tests |
-| [`analysis/`](analysis) | Checks on whether the conclusions survive other assumptions |
+| [`analysis/`](analysis) | Tests of the conclusions under other assumptions, and the pilot simulation |
 | [`dashboard/`](dashboard) | Interactive dashboard, no server needed |
 | [`powerbi/`](powerbi) | Star schema tables, DAX measures and build guide |
-| [`docs/`](docs) | [Findings](docs/findings.md), [data sources](docs/data-sources.md), [data dictionary](docs/data-dictionary.md), [decisions](docs/decisions.md) |
+| [`docs/`](docs) | [Findings](docs/findings.md), [pilot design](docs/pilot-design.md), [data sources](docs/data-sources.md), [data dictionary](docs/data-dictionary.md), [decisions](docs/decisions.md) |
 
 ## Limits
 

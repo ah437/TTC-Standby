@@ -77,7 +77,7 @@ Every 95% interval in this table is above zero.
 
 ## What I would tell the TTC
 
-1. **Run a pilot** with two crews in the weekday afternoon peak, posted at Bloor-Yonge and Eglinton.
-2. **Measure the time from alarm to train moving**, at pilot stations and at matched stations without a crew. This is the number the public log cannot give.
+1. **Run a randomised pilot** with two crews in the weekday afternoon peak, posted at Bloor-Yonge and Eglinton. Plan for six months to a year: a shorter one could miss even a 30% improvement. The [pilot design](pilot-design.md) shows why.
+2. **Measure the time from alarm to train moving**, on days with a crew and days without. This is the number the public log cannot give.
 3. **Set posts once a year** from a 24-month average.
 4. **Keep crews and winter planning separate.** Snow calls for track and equipment staff.
