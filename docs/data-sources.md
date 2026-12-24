@@ -3,13 +3,13 @@
 | Source | Used for | Coverage | Licence |
 |---|---|---|---|
 | [TTC subway delay data](https://open.toronto.ca/dataset/ttc-subway-delay-data/) | Every incident | Jan 2018 to Sep 2026 | Open Government Licence – Toronto |
-| [TTC subway ridership](https://www.ttc.ca/transparency-and-accountability/Operating-Statistics) | Riders per station | Typical weekday, Sep 2023 to Aug 2024 | Published by the TTC |
+| [TTC subway ridership](https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Transparency-and-accountability/Subway-Ridership-20232024.pdf) | Riders per station | Typical weekday, Sep 2023 to Aug 2024 | Published by the TTC |
 | TTC GTFS stops | Station coordinates | 2025 schedule | Open Government Licence – Toronto |
 | [Open-Meteo](https://open-meteo.com/) | Hourly weather | Jan 2023 to Sep 2026 | CC BY 4.0 |
 
 ## How this snapshot was checked
 
-The raw files here were collected from public copies of the City's dataset, not downloaded directly from the portal. Each file was compared by SHA-256 with a second copy held by an unrelated project, and every pair matched. The checksums are in [`MANIFEST.json`](../data/raw/MANIFEST.json), and `load` stops if a file changes.
+The raw delay files here were collected from public copies of the City's dataset, not downloaded directly from the portal. Each file was compared by SHA-256 with a second copy held by an unrelated project, and every pair matched. The weather and station coordinates came from one public copy each and were not cross-checked. The checksums are in [`MANIFEST.json`](../data/raw/MANIFEST.json), and `load` stops if a file changes.
 
 `python -m standby extract` fetches from the portal itself. It is covered by tests that use a stand-in for the portal. It has not yet been run against the live site.
 
