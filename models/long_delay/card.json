@@ -1,0 +1,308 @@
+{
+  "question": "How likely is this delay to last 15 minutes or more?",
+  "version": 2,
+  "recipe": {
+    "model": "logistic + station + recent rate",
+    "window": "all history"
+  },
+  "trained_through": "2026-03",
+  "data_through": "2026-09",
+  "exam": {
+    "log_loss": 0.28135346471890427,
+    "auc": 0.7511105207226355,
+    "brier": 0.08146171098651314,
+    "predicted_share": 0.11611870999540082,
+    "actual_share": 0.09606147934678194,
+    "top_fifth_catches": 0.43,
+    "delays": 1041
+  },
+  "scikit_learn": "1.10.0",
+  "data_sha256": {
+    "fct_incident.csv.gz": "0dbf59066f849da0",
+    "dim_delay_code.csv": "5d9b9edbf3f5af94",
+    "dim_station.csv": "be4d8e7230b9d83f"
+  },
+  "recent_rate": -2.3656164548410454,
+  "stations": {
+    "Bathurst": {
+      "line": "2",
+      "log_riders": 10.32869
+    },
+    "Bay": {
+      "line": "2",
+      "log_riders": 9.951325
+    },
+    "Bayview": {
+      "line": "4",
+      "log_riders": 8.733111
+    },
+    "Bessarion": {
+      "line": "4",
+      "log_riders": 8.064636
+    },
+    "Bloor-Yonge": {
+      "line": "1",
+      "log_riders": 12.536002
+    },
+    "Broadview": {
+      "line": "2",
+      "log_riders": 9.369052
+    },
+    "Castle Frank": {
+      "line": "2",
+      "log_riders": 9.098626
+    },
+    "Cedarvale": {
+      "line": "1",
+      "log_riders": 9.545526
+    },
+    "Chester": {
+      "line": "2",
+      "log_riders": 8.731821
+    },
+    "Christie": {
+      "line": "2",
+      "log_riders": 9.341982
+    },
+    "College": {
+      "line": "1",
+      "log_riders": 10.574824
+    },
+    "Coxwell": {
+      "line": "2",
+      "log_riders": 9.506734
+    },
+    "Davisville": {
+      "line": "1",
+      "log_riders": 9.674263
+    },
+    "Don Mills": {
+      "line": "4",
+      "log_riders": 10.264966
+    },
+    "Donlands": {
+      "line": "2",
+      "log_riders": 8.751
+    },
+    "Downsview Park": {
+      "line": "1",
+      "log_riders": 8.633731
+    },
+    "Dufferin": {
+      "line": "2",
+      "log_riders": 10.196157
+    },
+    "Dundas West": {
+      "line": "2",
+      "log_riders": 10.080001
+    },
+    "Dupont": {
+      "line": "1",
+      "log_riders": 9.313258
+    },
+    "Eglinton": {
+      "line": "1",
+      "log_riders": 11.015575
+    },
+    "Finch": {
+      "line": "1",
+      "log_riders": 11.167261
+    },
+    "Finch West": {
+      "line": "1",
+      "log_riders": 9.817112
+    },
+    "Glencairn": {
+      "line": "1",
+      "log_riders": 8.678972
+    },
+    "Greenwood": {
+      "line": "2",
+      "log_riders": 9.166075
+    },
+    "High Park": {
+      "line": "2",
+      "log_riders": 9.12402
+    },
+    "Highway 407": {
+      "line": "1",
+      "log_riders": 8.94233
+    },
+    "Islington": {
+      "line": "2",
+      "log_riders": 10.127551
+    },
+    "Jane": {
+      "line": "2",
+      "log_riders": 9.612667
+    },
+    "Keele": {
+      "line": "2",
+      "log_riders": 9.699227
+    },
+    "Kennedy": {
+      "line": "2",
+      "log_riders": 10.666184
+    },
+    "King": {
+      "line": "1",
+      "log_riders": 10.466156
+    },
+    "Kipling": {
+      "line": "2",
+      "log_riders": 10.807544
+    },
+    "Lansdowne": {
+      "line": "2",
+      "log_riders": 9.76457
+    },
+    "Lawrence": {
+      "line": "1",
+      "log_riders": 9.961615
+    },
+    "Lawrence West": {
+      "line": "1",
+      "log_riders": 9.890504
+    },
+    "Leslie": {
+      "line": "4",
+      "log_riders": 8.291045
+    },
+    "Main Street": {
+      "line": "2",
+      "log_riders": 9.835316
+    },
+    "Museum": {
+      "line": "1",
+      "log_riders": 9.169935
+    },
+    "North York Centre": {
+      "line": "1",
+      "log_riders": 9.723104
+    },
+    "Old Mill": {
+      "line": "2",
+      "log_riders": 8.717518
+    },
+    "Osgoode": {
+      "line": "1",
+      "log_riders": 9.869051
+    },
+    "Ossington": {
+      "line": "2",
+      "log_riders": 10.00374
+    },
+    "Pape": {
+      "line": "2",
+      "log_riders": 10.448889
+    },
+    "Pioneer Village": {
+      "line": "1",
+      "log_riders": 9.715349
+    },
+    "Queen": {
+      "line": "1",
+      "log_riders": 10.510913
+    },
+    "Queen's Park": {
+      "line": "1",
+      "log_riders": 10.44709
+    },
+    "Rosedale": {
+      "line": "1",
+      "log_riders": 8.491875
+    },
+    "Royal York": {
+      "line": "2",
+      "log_riders": 9.760598
+    },
+    "Runnymede": {
+      "line": "2",
+      "log_riders": 9.670167
+    },
+    "Sheppard West": {
+      "line": "1",
+      "log_riders": 9.877913
+    },
+    "Sheppard-Yonge": {
+      "line": "1",
+      "log_riders": 11.438504
+    },
+    "Sherbourne": {
+      "line": "2",
+      "log_riders": 10.114113
+    },
+    "Spadina": {
+      "line": "1",
+      "log_riders": 10.573366
+    },
+    "St Andrew": {
+      "line": "1",
+      "log_riders": 10.450915
+    },
+    "St Clair": {
+      "line": "1",
+      "log_riders": 10.21596
+    },
+    "St Clair West": {
+      "line": "1",
+      "log_riders": 9.952897
+    },
+    "St George": {
+      "line": "1",
+      "log_riders": 12.254834
+    },
+    "St Patrick": {
+      "line": "1",
+      "log_riders": 10.085351
+    },
+    "Summerhill": {
+      "line": "1",
+      "log_riders": 8.526153
+    },
+    "TMU": {
+      "line": "1",
+      "log_riders": 11.190044
+    },
+    "Union": {
+      "line": "1",
+      "log_riders": 11.82419
+    },
+    "Vaughan Metropolitan Centre": {
+      "line": "1",
+      "log_riders": 9.922996
+    },
+    "Victoria Park": {
+      "line": "2",
+      "log_riders": 10.382079
+    },
+    "Warden": {
+      "line": "2",
+      "log_riders": 9.991636
+    },
+    "Wellesley": {
+      "line": "1",
+      "log_riders": 9.781602
+    },
+    "Wilson": {
+      "line": "1",
+      "log_riders": 9.979476
+    },
+    "Woodbine": {
+      "line": "2",
+      "log_riders": 9.287579
+    },
+    "York Mills": {
+      "line": "1",
+      "log_riders": 9.928083
+    },
+    "York University": {
+      "line": "1",
+      "log_riders": 9.925591
+    },
+    "Yorkdale": {
+      "line": "1",
+      "log_riders": 9.889642
+    }
+  }
+}

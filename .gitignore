@@ -9,3 +9,6 @@ dbt/.user.yml
 logs/
 *.part
 .DS_Store
+mlflow.db*
+mlartifacts/
+mlruns/

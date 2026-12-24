@@ -1,0 +1,35 @@
+# Two copies of the API behind one address. A new copy only gets traffic once it
+# has loaded the model, so an update never leaves callers without an answer.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: standby-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: standby-api}
+  template:
+    metadata:
+      labels: {app: standby-api}
+    spec:
+      containers:
+        - name: api
+          image: standby-api:local
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 200Mi}
+            limits: {memory: 500Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: standby-api
+spec:
+  selector: {app: standby-api}
+  ports: [{port: 80, targetPort: 8000}]

@@ -1,4 +1,5 @@
-# Pulls the newest open data once a month, rebuilds everything and opens a pull request.
+# Pulls the newest open data once a month, rebuilds everything, checks the delay model
+# for drift and opens a pull request. A better model is included in the same request.
 # A person reviews the change before it is merged: new data can break old assumptions.
 name: Monthly refresh
 on:
@@ -24,6 +25,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m standby extract
       - run: python -m standby all
+      - name: Check the model on the new months
+        run: |
+          pip install -r requirements-ml.txt
+          python -m standby monitor
+          python -m standby.ml report > report.md
       - name: Open a pull request if anything changed
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -31,6 +37,6 @@ jobs:
           branch="refresh-$(date +%Y-%m)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$branch" && git add data dashboard powerbi
+          git checkout -b "$branch" && git add data dashboard powerbi models
           git commit -m "Refresh open data" && git push -u origin "$branch"
-          gh pr create --fill
+          gh pr create --title "Refresh open data" --body-file report.md

@@ -23,3 +23,5 @@ The model is a logistic regression with smooth curves (a GAM). It uses the type 
 - **What drives it:** security problems are the most likely to run long (12% in 2026), and false alarms rarely do (1%).
 
 The type of problem comes from the final log entry. In real life, a dispatcher's first guess could be wrong, so live results would probably be a bit worse.
+
+This was my first version. [The Python version](../docs/mlops.md) fixes most of that problem and is the one the API uses.

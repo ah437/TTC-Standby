@@ -1,0 +1,7 @@
+# Training, experiment tracking and tests for standby/ml. Works without the database.
+-r requirements-api.txt
+mlflow>=3.9,<4
+matplotlib>=3.8
+httpx>=0.27
+pytest>=8
+ruff>=0.6

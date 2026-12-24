@@ -1,0 +1,428 @@
+{
+  "chosen": {
+    "model": "logistic + station + recent rate",
+    "window": "all history"
+  },
+  "candidates": [
+    {
+      "model": "boosted trees",
+      "window": "all history",
+      "log_loss": 0.37657054960816055,
+      "auc": 0.7290687818691146,
+      "brier": 0.11638393351125145,
+      "predicted_share": 0.1500811321306504,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.39587073608617596,
+      "delays": 7496
+    },
+    {
+      "model": "boosted trees",
+      "window": "last 48 months",
+      "log_loss": 0.37770404139317765,
+      "auc": 0.7276596908833023,
+      "brier": 0.1167297805216709,
+      "predicted_share": 0.15226902657051347,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.39317773788150806,
+      "delays": 7496
+    },
+    {
+      "model": "logistic + station + recent rate",
+      "window": "all history",
+      "log_loss": 0.37779413703401954,
+      "auc": 0.7280537384373803,
+      "brier": 0.11680328438364192,
+      "predicted_share": 0.1432928374404117,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.4030520646319569,
+      "delays": 7496
+    },
+    {
+      "model": "boosted trees",
+      "window": "last 24 months",
+      "log_loss": 0.37850306650772847,
+      "auc": 0.722205617009689,
+      "brier": 0.11711090708690532,
+      "predicted_share": 0.15335065738757886,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.3877917414721723,
+      "delays": 7496
+    },
+    {
+      "model": "logistic + station + recent rate",
+      "window": "last 48 months",
+      "log_loss": 0.37877493949093327,
+      "auc": 0.7252971637578085,
+      "brier": 0.11699589360389316,
+      "predicted_share": 0.14652361362271962,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.3976660682226212,
+      "delays": 7496
+    },
+    {
+      "model": "logistic + station",
+      "window": "last 48 months",
+      "log_loss": 0.3790233450221218,
+      "auc": 0.7248481900677792,
+      "brier": 0.11708081674700539,
+      "predicted_share": 0.14544711183466658,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.3877917414721723,
+      "delays": 7496
+    },
+    {
+      "model": "logistic",
+      "window": "last 48 months",
+      "log_loss": 0.37957569512612604,
+      "auc": 0.7208899918813405,
+      "brier": 0.11718296519604428,
+      "predicted_share": 0.14580317607632212,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.388689407540395,
+      "delays": 7496
+    },
+    {
+      "model": "logistic + station",
+      "window": "all history",
+      "log_loss": 0.37987597440855714,
+      "auc": 0.7267667367883303,
+      "brier": 0.11741829241928213,
+      "predicted_share": 0.130215969634273,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.39317773788150806,
+      "delays": 7496
+    },
+    {
+      "model": "logistic + station",
+      "window": "last 24 months",
+      "log_loss": 0.380018567617525,
+      "auc": 0.7226698518668135,
+      "brier": 0.11733713290643583,
+      "predicted_share": 0.1501667855979651,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.3994614003590664,
+      "delays": 7496
+    },
+    {
+      "model": "logistic + station + recent rate",
+      "window": "last 24 months",
+      "log_loss": 0.38003401934111264,
+      "auc": 0.7225376353039602,
+      "brier": 0.11732247071478279,
+      "predicted_share": 0.14940110161030992,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.4021543985637343,
+      "delays": 7496
+    },
+    {
+      "model": "logistic",
+      "window": "last 24 months",
+      "log_loss": 0.38010999965514325,
+      "auc": 0.7200958485687134,
+      "brier": 0.11732361728231985,
+      "predicted_share": 0.15080601942941038,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.39138240574506283,
+      "delays": 7496
+    },
+    {
+      "model": "logistic",
+      "window": "all history",
+      "log_loss": 0.38063695442878326,
+      "auc": 0.721154143695211,
+      "brier": 0.11759997837938607,
+      "predicted_share": 0.13051296756235117,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.3859964093357271,
+      "delays": 7496
+    },
+    {
+      "model": "always the average",
+      "window": "last 24 months",
+      "log_loss": 0.4204916829862693,
+      "auc": 0.4992914458134329,
+      "brier": 0.12657921886274587,
+      "predicted_share": 0.15626579291030088,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.1813285457809695,
+      "delays": 7496
+    },
+    {
+      "model": "always the average",
+      "window": "last 48 months",
+      "log_loss": 0.4206755858043648,
+      "auc": 0.4837588127965379,
+      "brier": 0.12662601047044594,
+      "predicted_share": 0.15059213998110457,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.17684021543985637,
+      "delays": 7496
+    },
+    {
+      "model": "always the average",
+      "window": "all history",
+      "log_loss": 0.42148037758761586,
+      "auc": 0.48245563571692607,
+      "brier": 0.12680751236730883,
+      "predicted_share": 0.13330025676281107,
+      "actual_share": 0.14861259338313768,
+      "top_fifth_catches": 0.17684021543985637,
+      "delays": 7496
+    }
+  ],
+  "confirm_2026": {
+    "log_loss": 0.28023743265388434,
+    "auc": 0.7585858953025628,
+    "brier": 0.0807148744318814,
+    "predicted_share": 0.11146207886873237,
+    "actual_share": 0.09670781893004116,
+    "top_fifth_catches": 0.4645390070921986,
+    "delays": 2916
+  },
+  "confirm_groups": [
+    {
+      "expected": 0.014761493516621723,
+      "actual": 0.008561643835616438,
+      "delays": 584
+    },
+    {
+      "expected": 0.05879103208884042,
+      "actual": 0.044596912521440824,
+      "delays": 583
+    },
+    {
+      "expected": 0.09377387231448313,
+      "actual": 0.0634648370497427,
+      "delays": 583
+    },
+    {
+      "expected": 0.14437217472847638,
+      "actual": 0.1423670668953688,
+      "delays": 583
+    },
+    {
+      "expected": 0.24577768890853707,
+      "actual": 0.22469982847341338,
+      "delays": 583
+    }
+  ],
+  "replay_without_recent_rate": [
+    {
+      "asof": "2026-01",
+      "exam": {
+        "log_loss": 0.314965288995603,
+        "auc": 0.7384109964527572,
+        "brier": 0.0931972250590162,
+        "predicted_share": 0.1281625378482036,
+        "actual_share": 0.11222444889779559,
+        "top_fifth_catches": 0.4642857142857143,
+        "delays": 998
+      },
+      "z": -1.5650479291484853,
+      "psi": {
+        "reported_as": 0.01630607647411982,
+        "station": 0.020863801550684246,
+        "line": 0.007872498589194012,
+        "hour": 0.006373431286676272
+      },
+      "alerts": [],
+      "version": 1,
+      "promoted": false,
+      "challenger_log_loss": 0.31513465506924027
+    },
+    {
+      "asof": "2026-02",
+      "exam": {
+        "log_loss": 0.31208037448580017,
+        "auc": 0.7471609239901922,
+        "brier": 0.09205822231112082,
+        "predicted_share": 0.12936832709954163,
+        "actual_share": 0.11145510835913312,
+        "top_fifth_catches": 0.49074074074074076,
+        "delays": 969
+      },
+      "z": -1.7290902637886112,
+      "psi": {
+        "reported_as": 0.009236230192999823,
+        "station": 0.02906434677919547,
+        "line": 0.005378121672477906,
+        "hour": 0.012440340256568778
+      },
+      "alerts": [],
+      "version": 1,
+      "promoted": false,
+      "challenger_log_loss": 0.31191193935914346
+    },
+    {
+      "asof": "2026-03",
+      "exam": {
+        "log_loss": 0.3037394489280346,
+        "auc": 0.7657401599498197,
+        "brier": 0.0882988690021822,
+        "predicted_share": 0.12745484133935656,
+        "actual_share": 0.10948191593352884,
+        "top_fifth_catches": 0.5267857142857143,
+        "delays": 1023
+      },
+      "z": -1.7901296972708067,
+      "psi": {
+        "reported_as": 0.026168695083802828,
+        "station": 0.036701315396186734,
+        "line": 0.0017329097871795422,
+        "hour": 0.0039780795473880306
+      },
+      "alerts": [],
+      "version": 1,
+      "promoted": false,
+      "challenger_log_loss": 0.30365074197570874
+    },
+    {
+      "asof": "2026-04",
+      "exam": {
+        "log_loss": 0.31660094451086923,
+        "auc": 0.7472669735327964,
+        "brier": 0.09335335878925348,
+        "predicted_share": 0.13137708717591096,
+        "actual_share": 0.11318989710009354,
+        "top_fifth_catches": 0.4628099173553719,
+        "delays": 1069
+      },
+      "z": -1.8331192426857887,
+      "psi": {
+        "reported_as": 0.028193879590629016,
+        "station": 0.044458373758856855,
+        "line": 0.005094662222982065,
+        "hour": 0.0057077418396611875
+      },
+      "alerts": [],
+      "version": 1,
+      "promoted": false,
+      "challenger_log_loss": 0.31676891413822755
+    },
+    {
+      "asof": "2026-05",
+      "exam": {
+        "log_loss": 0.2942257427237953,
+        "auc": 0.7417924692000694,
+        "brier": 0.08471538246034539,
+        "predicted_share": 0.12864390608050974,
+        "actual_share": 0.0997352162400706,
+        "top_fifth_catches": 0.45132743362831856,
+        "delays": 1133
+      },
+      "z": -3.028618994621327,
+      "psi": {
+        "reported_as": 0.024022504885306814,
+        "station": 0.05735026505649661,
+        "line": 0.01164762433273174,
+        "hour": 0.004335099160679562
+      },
+      "alerts": [
+        "odds are too high: expected 12.9% long delays, saw 10.0%"
+      ],
+      "version": 1,
+      "promoted": false,
+      "challenger_log_loss": 0.29333766080258944
+    },
+    {
+      "asof": "2026-06",
+      "exam": {
+        "log_loss": 0.28712108735679476,
+        "auc": 0.7476301806588735,
+        "brier": 0.08297585485623546,
+        "predicted_share": 0.13238204725413844,
+        "actual_share": 0.09606147934678194,
+        "top_fifth_catches": 0.43,
+        "delays": 1041
+      },
+      "z": -3.613920092221359,
+      "psi": {
+        "reported_as": 0.03680193525054824,
+        "station": 0.05465313014649312,
+        "line": 0.022395182094994175,
+        "hour": 0.003950806930923461
+      },
+      "alerts": [
+        "odds are too high: expected 13.2% long delays, saw 9.6%"
+      ],
+      "version": 1,
+      "promoted": true,
+      "challenger_log_loss": 0.2855212918977295
+    },
+    {
+      "asof": "2026-07",
+      "exam": {
+        "log_loss": 0.26634086012749336,
+        "auc": 0.7528621272419997,
+        "brier": 0.07474848415074865,
+        "predicted_share": 0.1256993944790724,
+        "actual_share": 0.08583247156153051,
+        "top_fifth_catches": 0.4819277108433735,
+        "delays": 967
+      },
+      "z": -3.9042906038647307,
+      "psi": {
+        "reported_as": 0.024040532814987803,
+        "station": 0.04121471245479461,
+        "line": 0.02470817883750675,
+        "hour": 0.010864745540933324
+      },
+      "alerts": [
+        "odds are too high: expected 12.6% long delays, saw 8.6%"
+      ],
+      "version": 2,
+      "promoted": false,
+      "challenger_log_loss": 0.265993747084564
+    },
+    {
+      "asof": "2026-08",
+      "exam": {
+        "log_loss": 0.265039779599404,
+        "auc": 0.741339049212324,
+        "brier": 0.07422690973867158,
+        "predicted_share": 0.12731166975291802,
+        "actual_share": 0.08285385500575373,
+        "top_fifth_catches": 0.4305555555555556,
+        "delays": 869
+      },
+      "z": -4.111338425790654,
+      "psi": {
+        "reported_as": 0.026517568540683607,
+        "station": 0.04154551573837922,
+        "line": 0.0270134569828967,
+        "hour": 0.008581923109222973
+      },
+      "alerts": [
+        "odds are too high: expected 12.7% long delays, saw 8.3%"
+      ],
+      "version": 2,
+      "promoted": false,
+      "challenger_log_loss": 0.2646898600057358
+    },
+    {
+      "asof": "2026-09",
+      "exam": {
+        "log_loss": 0.2612511712819099,
+        "auc": 0.7543660942637924,
+        "brier": 0.07318937085371197,
+        "predicted_share": 0.12811660394539012,
+        "actual_share": 0.08215962441314555,
+        "top_fifth_catches": 0.44285714285714284,
+        "delays": 852
+      },
+      "z": -4.2039762925301165,
+      "psi": {
+        "reported_as": 0.04288370526975589,
+        "station": 0.05995457039455176,
+        "line": 0.03362892252631224,
+        "hour": 0.0043207460614803
+      },
+      "alerts": [
+        "odds are too high: expected 12.8% long delays, saw 8.2%"
+      ],
+      "version": 2,
+      "promoted": false,
+      "challenger_log_loss": 0.2603482337559344
+    }
+  ]
+}

@@ -21,3 +21,13 @@
 **Why both PostgreSQL and Snowflake?** They do different jobs. PostgreSQL is free, runs anywhere and lets every change be tested before anyone sees it. Snowflake is a shared place for the finished tables, so reports do not depend on one laptop. The data is small enough that PostgreSQL alone would work. The cost is one more thing to maintain, and the reconciliation check is there to catch the two drifting apart.
 
 **Why R as well as Python?** Python runs the pipeline. R is used where it is strong: quick exploration, statistical models and charts. Fitting the weather model in both also gives an independent check on the code.
+
+**Why add delay prediction after all?** Crew placement is still the main decision. The delay model helps with the next one: when two delays start at once, which needs a crew first?
+
+**Why Docker and Kubernetes for one small model?** Docker means the API runs the same way on any computer. Kubernetes is more than one model needs, so it is a single short file: two copies, a health check and a memory limit. CI deploys it on a temporary cluster to prove that it works.
+
+**Why not DVC?** It versions data that is too big for Git. The raw files here are about 11 MB and already in the repository, with checksums, so Git does the job.
+
+**Why not Evidently for drift?** The model has six inputs. The two checks it needs are about 30 lines in `standby/ml/lifecycle.py`, and writing them meant I had to understand them.
+
+**Why not SageMaker or Azure ML?** They would cost money to keep running and hide the steps I wanted to learn. The Docker image could be deployed to either one.

@@ -65,6 +65,8 @@ This does not grade the 2009 decision. That programme answered medical calls onl
 
 *Tested on 2026, which the model had not seen.* A logistic model in R uses the type of problem, hour, line, day and station ridership to flag crew-addressable delays of 15 minutes or more. Its AUC is 0.72 (95% interval 0.70 to 0.75), and the riskiest fifth of delays held 40% of the long ones. Its probabilities run high: it expected 12.3% and 8.0% happened. Details are in [`r/`](../r).
 
+A later version in Python uses only what is known when a delay starts, and adds how often delays ran long recently. Its AUC on 2026 is 0.76, and the riskiest fifth held 46% of the long delays. It expected 11.1% and 9.7% happened. The two sets of numbers are not directly comparable, because the Python version leaves out alarms where no trouble was found. Details are in [the delay model](mlops.md).
+
 ## 9. Trouble is steady, not a few terrible days
 
 *Measured, October 2025 to September 2026.* The worst tenth of days carried about 20% of crew-addressable delay minutes. This comes from the SQL in [`snowflake/`](../snowflake).
