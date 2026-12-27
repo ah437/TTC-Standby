@@ -4,11 +4,11 @@ The log shows where crews would be near a delay. It cannot show whether being ne
 
 ## The design
 
-- **Where:** Bloor-Yonge and Eglinton, the best two posts for the weekday afternoon peak.
-- **How:** each weekday, a coin flip decides whether crews are on post. Random days balance out weather, crowding and long-term trends.
-- **Compare:** average length of crew-addressable delays within two stops of the posts, crew days against no-crew days.
-- **Unit of analysis:** the day, because delays on one day share the same conditions.
-- **Decide in advance:** one main measure, one end date and the smallest improvement worth paying for.
+- Where: Bloor-Yonge and Eglinton, the best two posts for the weekday afternoon peak.
+- How: each weekday, a coin flip decides whether crews are on post. Random days balance out weather, crowding and long-term trends.
+- Compare: average length of crew-addressable delays within two stops of the posts, crew days against no-crew days.
+- Unit of analysis: the day, because delays on one day share the same conditions.
+- Decide in advance: one main measure, one end date and the smallest improvement worth paying for.
 
 ## How long it must run
 
@@ -27,9 +27,9 @@ The usual target is 80%. When crews have no effect, the test raises a false alar
 
 ## What this means
 
-- **A three-month pilot is not worth running** unless crews cut delays by more than 40%.
-- **Six months to a year** can detect a cut of about 30%.
-- **A 10% effect cannot be proven at two stations**, even in two years. Finding no clear change would not mean crews do nothing.
+- A three-month pilot is not worth running unless crews cut delays by more than 40%.
+- Six months to a year can detect a cut of about 30%.
+- A 10% effect cannot be proven at two stations, even in two years. Finding no clear change would not mean crews do nothing.
 
 More posts, or both peaks, would add delays per day and shorten the trial. So would the TTC's own records of when each alarm began and when the train moved, which are more precise than whole minutes.
 

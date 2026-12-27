@@ -1,6 +1,6 @@
 # Findings
 
-Each result is labelled **measured** (counted from the log), **backtested** (scored on months the plan had not seen) or **assumed** (a what-if).
+Each result is labelled measured (counted from the log), backtested (scored on months the plan had not seen) or assumed (a what-if).
 
 ## 1. People, not equipment, are the largest single group of causes
 
@@ -87,7 +87,7 @@ Every 95% interval in this table is above zero.
 
 ## What I would tell the TTC
 
-1. **Run a randomised pilot** with two crews in the weekday afternoon peak, posted at Bloor-Yonge and Eglinton. Plan for six months to a year: a shorter one could miss even a 30% improvement. The [pilot design](pilot-design.md) shows why.
-2. **Measure the time from alarm to train moving**, on days with a crew and days without. This is the number the public log cannot give.
-3. **Set posts once a year** from a 24-month average.
-4. **Keep crews and winter planning separate.** Snow calls for track and equipment staff.
+1. Run a randomised pilot with two crews in the weekday afternoon peak, posted at Bloor-Yonge and Eglinton. Plan for six months to a year: a shorter one could miss even a 30% improvement. The [pilot design](pilot-design.md) shows why.
+2. Measure the time from alarm to train moving, on days with a crew and days without. This is the number the public log cannot give.
+3. Set posts once a year from a 24-month average.
+4. Keep crews and winter planning separate. Snow calls for track and equipment staff.

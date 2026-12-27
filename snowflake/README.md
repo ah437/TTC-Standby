@@ -18,7 +18,7 @@ PostgreSQL is where I clean and test the data. Snowflake is where the finished t
 python -m standby publish-local
 ```
 
-This uses [fakesnow](https://github.com/tekumara/fakesnow), which runs Snowflake SQL on your computer. **It's how I tested everything here. I haven't run it on a live Snowflake account yet.** File 01 can't be tested this way, because fakesnow has no warehouses.
+This uses [fakesnow](https://github.com/tekumara/fakesnow), which runs Snowflake SQL on your computer. It's how I tested everything here. I haven't run it on a live Snowflake account yet. File 01 can't be tested this way, because fakesnow has no warehouses.
 
 ## Use a real account
 
@@ -28,8 +28,8 @@ This uses [fakesnow](https://github.com/tekumara/fakesnow), which runs Snowflake
 
 ## What the questions showed
 
-**Which stations are getting worse?** Spadina, St George and Kennedy had the biggest increases over the last 12 months. ([results](results/stations_getting_worse.csv))
+Which stations are getting worse? Spadina, St George and Kennedy had the biggest increases over the last 12 months. ([results](results/stations_getting_worse.csv))
 
-**Is it just a few terrible days?** No. The worst tenth of days had about 20% of the lost minutes. Trouble is spread across the year, which supports having crews on regular shifts. ([results](results/worst_days_share.csv))
+Is it just a few terrible days? No. The worst tenth of days had about 20% of the lost minutes. Trouble is spread across the year, which supports having crews on regular shifts. ([results](results/worst_days_share.csv))
 
-**Does trouble come back?** Sometimes. At Bloor-Yonge, 14.5% of delays came within about two hours of an earlier one, the most of any station with at least 50 delays. ([results](results/repeat_trouble.csv))
+Does trouble come back? Sometimes. At Bloor-Yonge, 14.5% of delays came within about two hours of an earlier one, the most of any station with at least 50 delays. ([results](results/repeat_trouble.csv))

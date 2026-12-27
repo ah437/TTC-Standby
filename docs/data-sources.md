@@ -17,11 +17,11 @@ Station ridership was checked against the TTC's own totals. Usage counts people 
 
 ## Quirks worth knowing
 
-- **Most entries have no delay.** About two thirds of rows record zero minutes. They are kept as incidents but not counted as delays.
-- **The day runs past midnight.** An incident at 1 a.m. Saturday belongs to Friday's service. Anything before 5 a.m. is assigned to the day before.
-- **Locations are cut at 22 characters.** `YONGE-UNIVERSITY AND B` means two whole lines, not a station.
-- **Stations were renamed.** Dundas became TMU, and Eglinton West became Cedarvale. Both names point to one station.
-- **Exact duplicates.** 240 rows repeat another row in every field and are removed.
-- **Line 3** closed in July 2023. Its 4,610 incidents are excluded.
-- **Unlisted codes.** 19 codes in the log are missing from the published list and are marked as such.
-- **Holidays** are treated as ordinary days, although the TTC runs a different schedule.
+- Most entries have no delay. About two thirds of rows record zero minutes. They are kept as incidents but not counted as delays.
+- The day runs past midnight. An incident at 1 a.m. Saturday belongs to Friday's service. Anything before 5 a.m. is assigned to the day before.
+- Locations are cut at 22 characters. `YONGE-UNIVERSITY AND B` means two whole lines, not a station.
+- Stations were renamed. Dundas became TMU, and Eglinton West became Cedarvale. Both names point to one station.
+- Exact duplicates. 240 rows repeat another row in every field and are removed.
+- Line 3 closed in July 2023. Its 4,610 incidents are excluded.
+- Unlisted codes. 19 codes in the log are missing from the published list and are marked as such.
+- Holidays are treated as ordinary days, although the TTC runs a different schedule.

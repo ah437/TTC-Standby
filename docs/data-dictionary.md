@@ -12,7 +12,7 @@ erDiagram
 
 ## Facts
 
-**`marts.fct_incident`**: one row per logged incident on Lines 1, 2 and 4.
+`marts.fct_incident`: one row per logged incident on Lines 1, 2 and 4.
 
 | Column | Meaning |
 |---|---|
@@ -24,14 +24,14 @@ erDiagram
 | `delay_minutes` | Delay to service, zero for most entries |
 | `gap_minutes` | Time between trains |
 
-**`marts.fct_station_shift_month`**: one row per station, shift and month, including zeros. `crew_*` columns count only codes a crew could respond to.
+`marts.fct_station_shift_month`: one row per station, shift and month, including zeros. `crew_*` columns count only codes a crew could respond to.
 
 ## Dimensions
 
-- **`dim_station`**: 70 physical stations. An interchange is one station, because one crew serves both lines.
-- **`dim_shift`**: four parts of the day for weekdays and weekends.
-- **`dim_delay_code`**: code, description, category and `is_crew_addressable`.
-- **`dim_date`**: calendar with daily weather from 2023.
+- `dim_station`: 70 physical stations. An interchange is one station, because one crew serves both lines.
+- `dim_shift`: four parts of the day for weekdays and weekends.
+- `dim_delay_code`: code, description, category and `is_crew_addressable`.
+- `dim_date`: calendar with daily weather from 2023.
 
 ## KPIs
 

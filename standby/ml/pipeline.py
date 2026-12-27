@@ -139,7 +139,7 @@ def report() -> None:
     verdict = "A challenger won and is now live." if row["promoted"] else "The current model stays."
     print(f"""New open data through {row["asof"]}. Please look over the changes before merging.
 
-**Delay model, newest {EXAM_MONTHS} months**
+Delay model, newest {EXAM_MONTHS} months
 
 | | Expected | Actual |
 |---|---|---|

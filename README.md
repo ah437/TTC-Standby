@@ -4,15 +4,15 @@
 
 # Standby
 
-**If the TTC had a few response crews to place in the subway, which stations should they wait at?**
+If the TTC had a few response crews to place in the subway, which stations should they wait at?
 
 Hi, I'm a Business Technology Management student at Toronto Metropolitan University. I built Standby to answer that question using 183,487 real subway incidents.
 
-- **The problem:** more than 4 in 10 delay minutes start with a person in trouble, like someone ill, a fight, or someone at track level. A crew nearby could help, but you can't put one at every station.
-- **What I found:** past delays tell you where to put crews better than ridership does. With two crews, that means 32% of those delay minutes start near a crew, compared with 28% at the two busiest stations.
-- **The surprise:** machine learning barely beat a simple 24-month average, so I recommend the average.
+- The problem: more than 4 in 10 delay minutes start with a person in trouble, like someone ill, a fight, or someone at track level. A crew nearby could help, but you can't put one at every station.
+- What I found: past delays tell you where to put crews better than ridership does. With two crews, that means 32% of those delay minutes start near a crew, compared with 28% at the two busiest stations.
+- The surprise: machine learning barely beat a simple 24-month average, so I recommend the average.
 
-**Built with** Python, SQL, R, PostgreSQL, dbt, Snowflake, scikit-learn, MLflow, FastAPI, Docker, Kubernetes, GitHub Actions and JavaScript.
+Built with Python, SQL, R, PostgreSQL, dbt, Snowflake, scikit-learn, MLflow, FastAPI, Docker, Kubernetes, GitHub Actions and JavaScript.
 
 ![Placing crews on the subway map and watching the score change](docs/images/planner.gif)
 
@@ -50,7 +50,7 @@ The model guessed too high in 2026, when long delays were less common than befor
 
 When a new month of data comes out, the live model gets checked and a challenger is trained. Both are tested on three months neither has seen, and the challenger only takes over if it clearly wins.
 
-The surprise was that **retraining alone didn't fix the problem.** The alarm went off five months in a row until I also told the model how often delays had been running long lately.
+The surprise was that retraining alone didn't fix the problem. The alarm went off five months in a row until I also told the model how often delays had been running long lately.
 
 ![Expected and actual share of long delays in 2026, with and without the recent rate](docs/images/model-drift.png)
 
@@ -74,18 +74,18 @@ All the numbers are in [the full findings](docs/findings.md).
 
 | Tool | What it does here |
 |---|---|
-| **Python** | Checks and loads the data, picks crew stations and runs the backtest |
-| **PostgreSQL and dbt** | Turn messy logs into clean tables, with 36 checks on every run |
-| **R** | Explores the data, double-checks the snow result and predicts long delays. [More](r) |
-| **scikit-learn and MLflow** | Train the delay model, and keep a record of every run and version. [More](docs/mlops.md) |
-| **FastAPI and Docker** | Answer "will this delay drag on?" from any computer |
-| **GitHub Actions and Kubernetes** | Test every change on a small cluster, and run the monthly check-up |
-| **Snowflake** | Copies the finished tables to the cloud, so reports don't depend on my laptop. [More](snowflake) |
-| **JavaScript** | Runs the interactive dashboard |
+| Python | Checks and loads the data, picks crew stations and runs the backtest |
+| PostgreSQL and dbt | Turn messy logs into clean tables, with 36 checks on every run |
+| R | Explores the data, double-checks the snow result and predicts long delays. [More](r) |
+| scikit-learn and MLflow | Train the delay model, and keep a record of every run and version. [More](docs/mlops.md) |
+| FastAPI and Docker | Answer "will this delay drag on?" from any computer |
+| GitHub Actions and Kubernetes | Test every change on a small cluster, and run the monthly check-up |
+| Snowflake | Copies the finished tables to the cloud, so reports don't depend on my laptop. [More](snowflake) |
+| JavaScript | Runs the interactive dashboard |
 
 The messiest part was the station names. The TTC log has 2,124 ways of writing a location, like `YONGE BD STATION` or `KIPLING STATION - PLAT`. [My rules](standby/stations.py) match them to 70 real stations, and only 0.15% are left over.
 
-**Where things stand:** the Snowflake code is tested on a local stand-in, not a live account yet. The Power BI tables and formulas are ready, but the report isn't built yet. The delay API is tested on a temporary cluster and doesn't run on a public server.
+Where things stand: the Snowflake code is tested on a local stand-in, not a live account yet. The Power BI tables and formulas are ready, but the report isn't built yet. The delay API is tested on a temporary cluster and doesn't run on a public server.
 
 <img src="assets/dividers/run.png" width="100%" alt="">
 
@@ -164,11 +164,11 @@ Rscript r/03_long_delays.R
 
 ## What I learned
 
-- **Try the simple answer first.** Machine learning looked good until I compared it with a longer average. Without that check, I would have recommended a model nobody needs.
-- **Cleaning is most of the work.** One station can be spelled dozens of ways, and an incident at 1 a.m. belongs to the night before.
-- **One bad day can fool you.** A single 180-minute incident pushed Rosedale up my rankings, so I now compare stations by how many delays they have, not just minutes.
-- **If a score looks too good, check why.** Some delay codes say how a call ended. Using them was like giving the model the answers.
-- **Saying "I don't know" is useful.** The pilot plan came from admitting what the data can't show.
+- Try the simple answer first. Machine learning looked good until I compared it with a longer average. Without that check, I would have recommended a model nobody needs.
+- Cleaning is most of the work. One station can be spelled dozens of ways, and an incident at 1 a.m. belongs to the night before.
+- One bad day can fool you. A single 180-minute incident pushed Rosedale up my rankings, so I now compare stations by how many delays they have, not just minutes.
+- If a score looks too good, check why. Some delay codes say how a call ended. Using them was like giving the model the answers.
+- Saying "I don't know" is useful. The pilot plan came from admitting what the data can't show.
 
 ---
 
